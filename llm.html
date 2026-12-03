@@ -317,10 +317,11 @@
                         <svg viewBox="0 0 860 470" role="img" aria-labelledby="l4t">
                             <title id="l4t">Decoder-only transformer: embeddings, a stack of N blocks each with masked self-attention and a feed-forward network, then output probabilities</title>
                             <defs><marker id="l4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365643"/></marker></defs>
+                            <g transform="translate(90,0)">
                             <!-- bottom: input -->
                             <rect x="250" y="420" width="260" height="36" rx="8" fill="#fff9df" stroke="#d0b654"/><text x="380" y="443" text-anchor="middle" font-size="14">Input token IDs</text>
                             <line x1="380" y1="420" x2="380" y2="398" stroke="#365643" stroke-width="2" marker-end="url(#l4a)"/>
-                            <rect x="250" y="360" width="260" height="36" rx="8" fill="#e9f1e9" stroke="#557a63"/><text x="380" y="383" text-anchor="middle" font-size="14">Token embedding + position information</text>
+                            <rect x="225" y="360" width="310" height="36" rx="8" fill="#e9f1e9" stroke="#557a63"/><text x="380" y="383" text-anchor="middle" font-size="13">Token embedding + position information</text>
                             <line x1="380" y1="360" x2="380" y2="338" stroke="#365643" stroke-width="2" marker-end="url(#l4a)"/>
                             <!-- block -->
                             <rect x="210" y="118" width="340" height="218" rx="12" fill="#f4f5f2" stroke="#365643" stroke-width="2" stroke-dasharray="6 4"/>
@@ -337,6 +338,7 @@
                             <rect x="250" y="58" width="260" height="36" rx="8" fill="#e9f1e9" stroke="#557a63"/><text x="380" y="81" text-anchor="middle" font-size="14">Linear layer + softmax</text>
                             <line x1="380" y1="58" x2="380" y2="40" stroke="#365643" stroke-width="2" marker-end="url(#l4a)"/>
                             <text x="380" y="30" text-anchor="middle" font-size="14" font-weight="700">Probabilities for the next token</text>
+                            </g>
                             <!-- side notes -->
                             <g font-size="12" fill="#637168">
                                 <text x="20" y="295">Tokens exchange information:</text><text x="20" y="311">"which earlier words matter here?"</text>
