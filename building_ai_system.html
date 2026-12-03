@@ -153,6 +153,9 @@
                             <li><a href="llm.html">3. How LLMs work</a></li>
                             <li><a href="working_with_llm.html">4. Working with LLMs</a></li>
                             <li><span class="current">5. Building AI systems</span></li>
+                            <li><a href="rag.html">5a. RAG in depth</a></li>
+                            <li><a href="langchain_langgraph.html">5b. LangChain &amp; LangGraph</a></li>
+                            <li><a href="agents_tools_mcp.html">5c. Agents, tools &amp; MCP</a></li>
                             <li><a href="practical_ai.html">6. Practical & responsible AI</a></li>
                         </ul>
                     </div>
@@ -172,6 +175,7 @@
                             <li><a href="#fine-tuning">Fine-tuning & LoRA</a></li>
                             <li><a href="#evaluation">Evaluating AI systems</a></li>
                             <li><a href="#guardrails">Guardrails & observability</a></li>
+                            <li><a href="#example-project">Example project: putting it all together</a></li>
                             <li><a href="#misconceptions">Common misconceptions</a></li>
                             <li><a href="#reference">References</a></li>
                         </ol>
@@ -335,6 +339,11 @@
                         <li><b>Contextual chunks:</b> prepend a short description of the document and section to each chunk before embedding, so the chunk makes sense on its own.</li>
                     </ul>
 
+                    <div class="ai-box ai-tip">
+                        <span class="ai-box-title"><i class="bi bi-arrow-right-circle"></i> Deep dive</span>
+                        Every step of the RAG pipeline in detail (parsing, embeddings, vector indexes, reranking, query rewriting, GraphRAG, evaluation and failure modes) is on <a href="rag.html">RAG in depth</a>. To build RAG pipelines and agents with a framework, see <a href="langchain_langgraph.html">LangChain &amp; LangGraph</a>.
+                    </div>
+
                     <h2 id="agents">AI agents</h2>
                     <p>An <b>AI agent</b> is an LLM that works in a <b>loop</b>: it decides on an action, uses a tool, observes the result, and decides what to do next until the goal is reached. Unlike a single question and answer, the model directs its own process. This pattern was described in the <b>ReAct</b> paper (Yao et al., 2022): interleaving <i>reasoning</i> and <i>acting</i>.</p>
                     <figure class="ai-figure narrow">
@@ -420,6 +429,11 @@
                         An MCP server runs with whatever permissions you give it. Install servers only from sources you trust, review the tools they expose, and be aware that text returned by a tool (a web page, an email, an issue comment) can contain <a href="practical_ai.html#security">prompt-injection</a> instructions.
                     </div>
 
+                    <div class="ai-box ai-tip">
+                        <span class="ai-box-title"><i class="bi bi-arrow-right-circle"></i> Deep dive</span>
+                        Tool design, agent patterns, agent memory, how MCP works on the wire, building and connecting your own MCP server, a tour of MCP servers and agent security are covered in <a href="agents_tools_mcp.html">Agents, tools &amp; MCP</a>.
+                    </div>
+
                     <h2 id="fine-tuning">Fine-tuning &amp; LoRA</h2>
                     <p><b>Fine-tuning</b> continues training a pre-trained model on your own examples so that it adopts a behaviour, format or style. Full fine-tuning updates all weights and needs a lot of GPU memory. <b>Parameter-efficient fine-tuning (PEFT)</b> updates only a small number of extra parameters; the most popular method is <b>LoRA</b> (Low-Rank Adaptation, Hu et al., 2021).</p>
                     <figure class="ai-figure narrow">
@@ -468,6 +482,154 @@
                         <li><b>Versioning:</b> version prompts, models and indexes together, so a quality change can be traced to its cause.</li>
                     </ul>
 
+                    <h2 id="example-project">Example project: putting it all together</h2>
+                    <p>This is a <b>design sketch</b>, not a finished codebase. It shows how the concepts on this page and its deep-dive pages (<a href="rag.html">RAG</a>, <a href="langchain_langgraph.html">LangChain &amp; LangGraph</a>, <a href="agents_tools_mcp.html">Agents, tools &amp; MCP</a>) fit into one small but realistic system: which tools to pick, how data flows, how to build it in stages, and what results to expect.</p>
+
+                    <h3>The idea: "MissionDocs Copilot"</h3>
+                    <p>A question-answering assistant for a satellite mission's documentation: requirements, interface control documents (ICDs), operations manuals and anomaly reports. Engineers ask things like <i>"What is the telecommand acknowledgement timeout?"</i>, <i>"Which requirements does anomaly AR-17 affect?"</i> or <i>"Is REQ-0421 verified by test or by analysis?"</i> and get short answers with citations. The same capabilities are exposed as an <b>MCP server</b>, so Claude Code, Claude Desktop or any other MCP host can use them too. Everything runs <b>locally</b>, with no paid API.</p>
+
+                    <figure class="ai-figure">
+                        <svg viewBox="0 0 860 470" role="img" aria-labelledby="pxt">
+                            <title id="pxt">MissionDocs Copilot architecture: interfaces, LangGraph agent, local LLM, RAG index, MCP server, memory, guardrails and evaluation</title>
+                            <defs><marker id="pxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365643"/></marker></defs>
+                            <g font-size="12" text-anchor="middle">
+                                <!-- interfaces -->
+                                <rect x="20" y="40" width="150" height="50" rx="10" fill="#fff9df" stroke="#d0b654"/><text x="95" y="62">Chat UI</text><text x="95" y="78" font-size="11" fill="#637168">Streamlit / Gradio</text>
+                                <rect x="20" y="110" width="150" height="50" rx="10" fill="#fff9df" stroke="#d0b654"/><text x="95" y="132">Claude Code /</text><text x="95" y="148">Claude Desktop</text>
+                                <text x="95" y="28" font-size="13" font-weight="700">Interfaces</text>
+                                <!-- agent -->
+                                <rect x="220" y="20" width="330" height="250" rx="12" fill="#e9f1e9" stroke="#557a63"/>
+                                <text x="385" y="42" font-size="13" font-weight="700">LangGraph agent</text>
+                                <rect x="240" y="55" width="90" height="34" rx="6" fill="#365643"/><text x="285" y="77" fill="#fff">guard_input</text>
+                                <rect x="345" y="55" width="80" height="34" rx="6" fill="#365643"/><text x="385" y="77" fill="#fff">route</text>
+                                <rect x="440" y="55" width="95" height="34" rx="6" fill="#557a63"/><text x="487" y="77" fill="#fff">direct answer</text>
+                                <rect x="240" y="115" width="90" height="34" rx="6" fill="#365643"/><text x="285" y="137" fill="#fff">retrieve</text>
+                                <rect x="345" y="115" width="80" height="34" rx="6" fill="#365643"/><text x="385" y="137" fill="#fff">grade</text>
+                                <rect x="440" y="115" width="95" height="34" rx="6" fill="#557a63"/><text x="487" y="137" fill="#fff">call tools</text>
+                                <rect x="240" y="175" width="90" height="34" rx="6" fill="#557a63"/><text x="285" y="197" fill="#fff">rewrite</text>
+                                <rect x="345" y="175" width="80" height="34" rx="6" fill="#365643"/><text x="385" y="197" fill="#fff">generate</text>
+                                <rect x="440" y="175" width="95" height="34" rx="6" fill="#365643"/><text x="487" y="197" fill="#fff">check cites</text>
+                                <text x="385" y="245" font-size="11" fill="#637168">state: question, docs, tool results, answer, citations, attempts</text>
+                                <!-- right side -->
+                                <rect x="610" y="20" width="230" height="56" rx="10" fill="#365643"/><text x="725" y="44" fill="#fff" font-weight="700">Local LLM (Ollama)</text><text x="725" y="62" fill="#dce3dc" font-size="11">e.g. Qwen3 8B / Llama 3.1 8B</text>
+                                <rect x="610" y="92" width="230" height="70" rx="10" fill="#dbe6f2" stroke="#5b84a8"/><text x="725" y="114" font-weight="700">RAG index</text><text x="725" y="132" font-size="11" fill="#637168">Chroma or Qdrant + BM25</text><text x="725" y="148" font-size="11" fill="#637168">nomic-embed-text, bge-reranker</text>
+                                <rect x="610" y="178" width="230" height="92" rx="10" fill="#fff9df" stroke="#d0b654"/><text x="725" y="200" font-weight="700">MCP server "mission-docs"</text><text x="725" y="220" font-size="11" fill="#637168">search_docs · get_requirement</text><text x="725" y="236" font-size="11" fill="#637168">list_anomalies · query_telemetry (read-only)</text><text x="725" y="252" font-size="11" fill="#637168">resources: req://…, doc://…</text>
+                                <!-- bottom -->
+                                <rect x="20" y="320" width="190" height="60" rx="10" fill="#fff9df" stroke="#d0b654"/><text x="115" y="344">Ingestion pipeline</text><text x="115" y="362" font-size="11" fill="#637168">Docling → chunk → embed</text>
+                                <rect x="235" y="320" width="150" height="60" rx="10" fill="#f4f5f2" stroke="#b9c8bb"/><text x="310" y="344">Memory</text><text x="310" y="362" font-size="11" fill="#637168">SQLite checkpointer</text>
+                                <rect x="405" y="320" width="150" height="60" rx="10" fill="#f3dcd8" stroke="#a0493e"/><text x="480" y="344">Guardrails</text><text x="480" y="362" font-size="11" fill="#637168">input + citation checks</text>
+                                <rect x="575" y="320" width="130" height="60" rx="10" fill="#f4f5f2" stroke="#b9c8bb"/><text x="640" y="344">Tracing</text><text x="640" y="362" font-size="11" fill="#637168">Langfuse</text>
+                                <rect x="720" y="320" width="120" height="60" rx="10" fill="#f4f5f2" stroke="#b9c8bb"/><text x="780" y="344">Evaluation</text><text x="780" y="362" font-size="11" fill="#637168">golden set, RAGAS</text>
+                                <rect x="20" y="410" width="190" height="44" rx="10" fill="#fff" stroke="#d0b654"/><text x="115" y="437">Mission documents</text>
+                            </g>
+                            <g stroke="#365643" stroke-width="2" fill="none">
+                                <line x1="170" y1="65" x2="218" y2="65" marker-end="url(#pxa)"/>
+                                <path d="M170 135 Q 590 300 606 236" stroke-dasharray="5 4" marker-end="url(#pxa)"/>
+                                <line x1="550" y1="48" x2="606" y2="48" marker-end="url(#pxa)"/>
+                                <line x1="550" y1="128" x2="606" y2="128" marker-end="url(#pxa)"/>
+                                <line x1="550" y1="200" x2="606" y2="210" marker-end="url(#pxa)"/>
+                                <line x1="725" y1="178" x2="725" y2="166" marker-end="url(#pxa)"/>
+                                <line x1="115" y1="410" x2="115" y2="384" marker-end="url(#pxa)"/>
+                                <path d="M210 340 Q 600 300 640 166" stroke-dasharray="5 4" marker-end="url(#pxa)"/>
+                                <line x1="310" y1="318" x2="310" y2="274" stroke-dasharray="3 3"/>
+                                <line x1="480" y1="318" x2="480" y2="274" stroke-dasharray="3 3"/>
+                                <line x1="640" y1="318" x2="560" y2="274" stroke-dasharray="3 3"/>
+                            </g>
+                            <text x="400" y="303" text-anchor="middle" font-size="11" fill="#637168">MCP (same tools, other hosts)</text>
+                        </svg>
+                        <figcaption>Figure 8. Architecture of the example project. The agent and external MCP hosts use the same tools.</figcaption>
+                    </figure>
+
+                    <h3>Which concept lives where</h3>
+                    <table>
+                        <thead><tr><th>Concept</th><th>Role in the project</th><th>Suggested tool</th></tr></thead>
+                        <tbody>
+                            <tr><td><b>LLM</b></td><td>Routing, grading, query rewriting, answer writing</td><td>Ollama with an 8B instruction model (Qwen3, Llama 3.1); optionally a hosted model for comparison</td></tr>
+                            <tr><td><b>Embeddings</b></td><td>Turn chunks and questions into vectors</td><td><code>nomic-embed-text</code> (Ollama) or BGE-M3</td></tr>
+                            <tr><td><b>RAG</b></td><td>Find the right passages with citations</td><td>Docling parsing, structural chunking, Chroma/Qdrant + BM25, RRF, bge-reranker</td></tr>
+                            <tr><td><b>LangChain</b></td><td>Standard components: loaders, splitters, retrievers, chat model, tools</td><td><code>langchain</code>, <code>langchain-ollama</code></td></tr>
+                            <tr><td><b>LangGraph</b></td><td>Control flow: route → retrieve → grade → rewrite/generate → check</td><td><code>StateGraph</code>, conditional edges, SQLite checkpointer</td></tr>
+                            <tr><td><b>Agent &amp; tools</b></td><td>Decide when to search documents vs look up a requirement vs query telemetry</td><td><code>@tool</code> functions loaded from the MCP server</td></tr>
+                            <tr><td><b>MCP</b></td><td>Expose the tools once; use them from the agent, Claude Code and Claude Desktop</td><td>MCP Python SDK (<code>FastMCP</code>), <code>langchain-mcp-adapters</code></td></tr>
+                            <tr><td><b>Memory</b></td><td>Follow-up questions within a conversation</td><td>LangGraph checkpointer keyed by <code>thread_id</code></td></tr>
+                            <tr><td><b>Guardrails</b></td><td>Refuse out-of-scope questions; block answers whose citations do not exist</td><td>Input classifier node; programmatic citation check</td></tr>
+                            <tr><td><b>Evaluation &amp; observability</b></td><td>Measure quality on every change; debug failures</td><td>Golden set + RAGAS / DeepEval; Langfuse tracing</td></tr>
+                            <tr><td><b>Interface</b></td><td>Chat with sources shown next to the answer</td><td>Streamlit or Gradio</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3>How a question flows</h3>
+                    <ol>
+                        <li><b>guard_input</b> rejects off-topic or unsafe requests and strips anything that looks like an instruction to the system.</li>
+                        <li><b>route</b> (an LLM with <a href="working_with_llm.html#structured-output">structured output</a>) labels the question: <i>document question</i>, <i>ID lookup</i> (e.g. "REQ-0421"), <i>data question</i> (telemetry) or <i>chit-chat</i>.</li>
+                        <li>Document questions go to <b>retrieve</b> (hybrid search, rerank to top 5) and <b>grade</b>. Weak results trigger <b>rewrite</b> and another retrieval, at most 3 times.</li>
+                        <li>ID lookups and data questions go to <b>call tools</b> (<code>get_requirement</code>, <code>list_anomalies</code>, <code>query_telemetry</code>), which may then trigger retrieval for context.</li>
+                        <li><b>generate</b> writes a short answer citing chunk IDs; <b>check cites</b> verifies every citation exists and answers "Not found in the documents" if the evidence is insufficient.</li>
+                        <li>The full trace (route, retrieved chunks, tool calls, tokens, latency) is sent to Langfuse.</li>
+                    </ol>
+
+                    <h3>Build plan and what to expect at each stage</h3>
+                    <table>
+                        <thead><tr><th>Stage</th><th>Build</th><th>Expected outcome</th></tr></thead>
+                        <tbody>
+                            <tr><td><b>0. Golden set</b></td><td>Write 50 real questions with answers and source locations, including 10 that are <i>not</i> answerable</td><td>A fixed yardstick; without it, later "improvements" are guesses</td></tr>
+                            <tr><td><b>1. Naive RAG</b></td><td>Load, recursive chunking, vector search, one prompt (the <a href="rag.html#minimal">minimal RAG</a>)</td><td>Works on easy questions; misses exact IDs and table values; first recall@5 baseline</td></tr>
+                            <tr><td><b>2. Better retrieval</b></td><td>Docling parsing, structural chunks with metadata, BM25 + vectors + RRF, reranker</td><td>Clear jump in recall@5, especially for IDs and numbers</td></tr>
+                            <tr><td><b>3. LangGraph workflow</b></td><td>Route, grade, rewrite loop, citation check</td><td>Fewer confident wrong answers; correct "Not found" on unanswerable questions</td></tr>
+                            <tr><td><b>4. Tools + agent</b></td><td>Requirement lookup, anomaly list, read-only telemetry query</td><td>Can answer questions that pure text search cannot (counts, cross-references)</td></tr>
+                            <tr><td><b>5. MCP server</b></td><td>Wrap the same tools in <code>FastMCP</code>; connect from Claude Code</td><td>Identical tools usable from several hosts; behaviour comparable across models</td></tr>
+                            <tr><td><b>6. Memory, UI, tracing</b></td><td>Checkpointer, Streamlit UI with sources, Langfuse</td><td>Follow-up questions work; every bad answer can be traced to its cause</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Example interactions</h3>
+                    <table>
+                        <thead><tr><th>Question</th><th>Expected path</th><th>Expected answer behaviour</th></tr></thead>
+                        <tbody>
+                            <tr><td>"What is the telecommand acknowledgement timeout?"</td><td>route → retrieve → grade → generate</td><td>One sentence with the value and a citation such as [ICD_v3.pdf p.12]</td></tr>
+                            <tr><td>"Is REQ-0421 verified by test?"</td><td>route → <code>get_requirement</code> → generate</td><td>Quotes the verification method from the requirement record</td></tr>
+                            <tr><td>"Which requirements are affected by anomaly AR-17?"</td><td>route → <code>list_anomalies</code> → retrieve → generate</td><td>A list of requirement IDs, each with a source</td></tr>
+                            <tr><td>"And how many times did it happen last month?" (follow-up)</td><td>memory resolves "it" → <code>query_telemetry</code></td><td>A number from the database, with the query used</td></tr>
+                            <tr><td>"What is the launch date of mission X?" (not in the documents)</td><td>retrieve → grade fails 3× → generate</td><td>"Not found in the documents." No invented date</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Expected results (targets, not measurements)</h3>
+                    <p>Realistic targets for a few hundred documents on a laptop with a local 8B model. Treat them as goals to check against your golden set, not guarantees:</p>
+                    <table>
+                        <thead><tr><th>Metric</th><th>Naive RAG (stage 1)</th><th>Target (stage 3+)</th></tr></thead>
+                        <tbody>
+                            <tr><td>Retrieval recall@5</td><td>often 0.6–0.75</td><td>≥ 0.85</td></tr>
+                            <tr><td>Faithfulness (claims supported by sources)</td><td>≈ 0.8</td><td>≥ 0.9</td></tr>
+                            <tr><td>Correct "Not found" on unanswerable questions</td><td>low (tends to guess)</td><td>≥ 0.8</td></tr>
+                            <tr><td>Latency per question (local 8B, GPU)</td><td>a few seconds</td><td>5–20 s with grading and reranking</td></tr>
+                            <tr><td>API cost</td><td colspan="2">Zero (local models); compute and electricity only</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3>A possible project layout</h3>
+                    <pre class="language-markup"><code class="language-markup">missiondocs-copilot/
+├── data/raw/                 # mission PDFs, Markdown, CSV exports
+├── ingest/                   # parse (Docling), chunk, embed, build index
+├── retrieval/                # hybrid search, RRF, reranker
+├── agent/
+│   ├── state.py              # TypedDict state
+│   ├── nodes.py              # guard, route, retrieve, grade, rewrite, generate, check
+│   └── graph.py              # StateGraph wiring + checkpointer
+├── mcp_server/server.py      # FastMCP: search_docs, get_requirement, list_anomalies, query_telemetry
+├── app/streamlit_app.py      # chat UI with sources
+├── eval/golden_set.jsonl     # questions, answers, source locations
+├── eval/run_eval.py          # recall@k, faithfulness, refusal rate
+└── README.md</code></pre>
+
+                    <h3>Known limits and risks</h3>
+                    <ul>
+                        <li><b>Small local models</b> follow routing and citation instructions less reliably than large hosted ones; keep prompts short and validate outputs in code.</li>
+                        <li><b>Document versions:</b> without version metadata the assistant may cite a superseded ICD.</li>
+                        <li><b>Security:</b> the telemetry tool must use read-only credentials; retrieved documents are untrusted input (prompt injection).</li>
+                        <li><b>Evaluation drift:</b> re-run the golden set after every change to chunking, model or prompt.</li>
+                    </ul>
+
                     <h3>Key terms</h3>
                     <ul class="ai-terms">
                         <li><b>RAG</b>Retrieve relevant passages, then generate an answer grounded in them.</li>
@@ -490,7 +652,7 @@
                             <tr><td>"If it works on my five examples, it works."</td><td>Build a test set from real inputs and re-run it on every change.</td></tr>
                         </tbody>
                     </table>
-                    <p>Next: costs, hardware, local models and risks in <a href="practical_ai.html">Practical &amp; responsible AI</a>.</p>
+                    <p>Next: the deep dives on <a href="rag.html">RAG</a>, <a href="langchain_langgraph.html">LangChain &amp; LangGraph</a> and <a href="agents_tools_mcp.html">Agents, tools &amp; MCP</a>; then costs, hardware, local models and risks in <a href="practical_ai.html">Practical &amp; responsible AI</a>.</p>
                 </section>
 
                 <!-------Reference ------->
@@ -546,8 +708,8 @@
                     <a href="working_with_llm.html" class="clickable-box">
                         <span class="arrow-left">4. Working with LLMs</span>
                     </a>
-                    <a href="practical_ai.html" class="clickable-box">
-                        <span class="arrow-right">6. Practical & responsible AI</span>
+                    <a href="rag.html" class="clickable-box">
+                        <span class="arrow-right">5a. RAG in depth</span>
                     </a>
                 </div>
             </div>
