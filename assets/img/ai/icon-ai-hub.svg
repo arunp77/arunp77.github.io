@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" font-family="Open Sans, Arial, sans-serif" role="img"><title>AI content hub</title>
+  <rect width="128" height="128" rx="24" fill="#e9f1e9"/>
+  <circle cx="64" cy="64" r="34" fill="none" stroke="#365643" stroke-width="6"/>
+  <g stroke="#365643" stroke-width="5" stroke-linecap="round">
+   <line x1="64" y1="14" x2="64" y2="30"/><line x1="64" y1="98" x2="64" y2="114"/>
+   <line x1="14" y1="64" x2="30" y2="64"/><line x1="98" y1="64" x2="114" y2="64"/></g>
+  <text x="64" y="76" text-anchor="middle" font-size="32" font-weight="700" fill="#365643">AI</text></svg>

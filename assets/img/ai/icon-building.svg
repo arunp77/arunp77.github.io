@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" font-family="Open Sans, Arial, sans-serif" role="img"><title>Building AI systems</title>
+  <rect width="128" height="128" rx="24" fill="#e9f1e9"/>
+  <g stroke="#365643" stroke-width="4"><line x1="64" y1="64" x2="28" y2="30"/><line x1="64" y1="64" x2="100" y2="30"/><line x1="64" y1="64" x2="28" y2="98"/><line x1="64" y1="64" x2="100" y2="98"/></g>
+  <rect x="44" y="44" width="40" height="40" rx="8" fill="#365643"/>
+  <rect x="12" y="16" width="32" height="28" rx="6" fill="#fff9df" stroke="#c7a942" stroke-width="3"/>
+  <rect x="84" y="16" width="32" height="28" rx="6" fill="#dbe6f2" stroke="#5b84a8" stroke-width="3"/>
+  <rect x="12" y="84" width="32" height="28" rx="6" fill="#dcebdc" stroke="#557a63" stroke-width="3"/>
+  <rect x="84" y="84" width="32" height="28" rx="6" fill="#f3dcd8" stroke="#a0493e" stroke-width="3"/></svg>

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("consent", "default", {
+    "analytics_storage": localStorage.getItem("cookie_consent") === "granted" ? "granted" : "denied"
+  });
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XMGK93QBQ0"></script>
+<script>
+  gtag("js", new Date());
+  gtag("config", "G-XMGK93QBQ0");
+</script>
+<script src="assets/js/cookie-consent.js" defer></script>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <title>Foundations of AI</title>
+    <meta content="What AI is, how AI, machine learning, deep learning and generative AI relate, how machines learn, and a short history of AI." name="description">
+    <meta content="artificial intelligence, AI, large language models, LLM, tokens, context window, RAG, agents" name="keywords">
+
+    <!-- Favicons -->
+    <link href="assets/img/Favicon-1.png" rel="icon">
+    <link href="assets/img/Favicon-1.png" rel="apple-touch-icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+    <!-- Vendor CSS Files -->
+    <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+    <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <!-- Creating a python code section-->
+    <link rel="stylesheet" href="assets/css/prism.css">
+    <script src="assets/js/prism.js"></script>
+
+    <!-- Template Main CSS File -->
+    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="assets/css/content-refresh.css" rel="stylesheet">
+    <link href="assets/css/ai-pages.css" rel="stylesheet">
+
+    <!-- To set the icon, visit https://fontawesome.com/account-->
+    <script src="https://kit.fontawesome.com/5d25c1efd3.js" crossorigin="anonymous"></script>
+    <!-- end of icon-->
+
+    <script type="text/javascript" async
+        src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+    </script>
+
+    <!-- =======================================================
+    * Template Name: iPortfolio
+    * Updated: Sep 18 2023 with Bootstrap v5.3.2
+    * Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
+    * Author: BootstrapMade.com
+    * License: https://bootstrapmade.com/license/
+    ======================================================== -->
+    <script data-goatcounter="https://arunp77.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+    <!-- ======= Mobile nav toggle button ======= -->
+    <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
+
+    <!-- ======= Header ======= -->
+    <header id="header">
+        <div class="d-flex flex-column">
+            <div class="profile">
+                <img src="assets/img/myphoto.jpeg" alt="" class="img-fluid rounded-circle">
+                <h1 class="text-light"><a href="index.html">Arun</a></h1>
+                <div class="social-links mt-3 text-center">
+                    <a href="https://www.linkedin.com/in/arunp77/" target="_blank" rel="noopener noreferrer" class="linkedin"><i class="bx bxl-linkedin"></i></a>
+                    <a href="https://github.com/arunp77" target="_blank" rel="noopener noreferrer" class="github"><i class="bx bxl-github"></i></a>
+                    <a href="https://twitter.com/arunp77_" target="_blank" rel="noopener noreferrer" class="twitter"><i class="bx bxl-twitter"></i></a>
+                    <a href="https://www.instagram.com/arunp77/" target="_blank" rel="noopener noreferrer" class="instagram"><i class="bx bxl-instagram"></i></a>
+                    <a href="https://arunp77.medium.com/" target="_blank" rel="noopener noreferrer" class="medium"><i class="bx bxl-medium"></i></a>
+                </div>
+            </div>
+            <nav id="navbar" class="nav-menu navbar">
+                <ul>
+                    <li><a href="index.html#hero" class="nav-link scrollto"><i class="bx bx-home"></i> <span>Home</span></a></li>
+                    <li><a href="index.html#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
+                    <li><a href="index.html#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>Resume</span></a></li>
+                    <li><a href="index.html#portfolio" class="nav-link scrollto active"><i class="bx bx-book-content"></i> <span>Portfolio</span></a></li>
+                    <li><a href="index.html#skills-and-tools" class="nav-link scrollto"><i class="bx bx-wrench"></i> <span>Skills and Tools</span></a></li>
+                    <li><a href="index.html#language" class="nav-link scrollto"><i class="bi bi-menu-up"></i> <span>Languages</span></a></li>
+                    <li><a href="index.html#awards" class="nav-link scrollto"><i class="bi bi-award-fill"></i> <span>Awards</span></a></li>
+                    <li><a href="index.html#professionalcourses" class="nav-link scrollto"><i class="bx bx-book-alt"></i> <span>Professional Certification</span></a></li>
+                    <li><a href="index.html#publications" class="nav-link scrollto"><i class="bx bx-news"></i> <span>Publications</span></a></li>
+                    <li><a href="index.html#extra-curricular" class="nav-link scrollto"><i class="bx bx-rocket"></i> <span>Extra-Curricular Activities</span></a></li>
+                </ul>
+            </nav><!-- .nav-menu -->
+        </div>
+    </header><!-- End Header -->
+
+    <main id="main">
+
+        <!-- ======= Breadcrumbs ======= -->
+        <section id="breadcrumbs" class="breadcrumbs">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h2>Foundations of AI</h2>
+                    <ol>
+                        <li><a href="ai.html" class="clickable-box">AI content</a></li>
+                        <li><a href="index.html#portfolio" class="clickable-box">Portfolio section</a></li>
+                    </ol>
+                </div>
+            </div>
+        </section><!-- End Breadcrumbs -->
+
+        <!------  right dropdown menu ------->
+        <div class="right-side-list">
+            <div class="dropdown">
+                <button class="dropbtn" type="button" aria-expanded="false"><strong>Shortcuts</strong></button>
+                <div class="dropdown-content">
+                    <ul>
+                        <li><a href="ai.html"><i class="fas fa-brain"></i> AI content hub</a></li>
+                        <li><a href="foundation_ai.html"><i class="fas fa-seedling"></i> Foundations of AI</a></li>
+                        <li><a href="nlp.html"><i class="fas fa-language"></i> NLP</a></li>
+                        <li><a href="llm.html"><i class="fas fa-robot"></i> How LLMs work</a></li>
+                        <li><a href="working_with_llm.html"><i class="fas fa-comments"></i> Working with LLMs</a></li>
+                        <li><a href="building_ai_system.html"><i class="fas fa-cubes"></i> Building AI systems</a></li>
+                        <li><a href="practical_ai.html"><i class="fas fa-shield-alt"></i> Practical &amp; responsible AI</a></li>
+                        <li><a href="machine-learning.html"><i class="fas fa-project-diagram"></i> ML &amp; Deep learning</a></li>
+                        <li><a href="deep-learning.html"><i class="fas fa-network-wired"></i> Deep learning</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======= Portfolio Details Section ======= -->
+        <section id="portfolio-details" class="portfolio-details ai-page">
+            <div class="container">
+                <div class="row gy-4">
+                    <h1>Foundations of AI</h1>
+                    <div class="col-lg-8">
+                        <figure>
+                            <img src="assets/img/ai/foundation_ai.svg" alt="AI, machine learning, deep learning and generative AI: how they fit together" style="max-width: 100%; height: auto;">
+                            <figcaption style="text-align: center;">AI, machine learning, deep learning and generative AI: how they fit together</figcaption>
+                        </figure>
+                        <ul class="ai-path">
+                            <li><span class="current">1. Foundations of AI</span></li>
+                            <li><a href="nlp.html">2. NLP</a></li>
+                            <li><a href="llm.html">3. How LLMs work</a></li>
+                            <li><a href="working_with_llm.html">4. Working with LLMs</a></li>
+                            <li><a href="building_ai_system.html">5. Building AI systems</a></li>
+                            <li><a href="practical_ai.html">6. Practical & responsible AI</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-4 grey-box">
+                        <h3>Content</h3>
+                        <ol class="content-list">
+                            <li><a href="#what-is-ai">What is AI?</a></li>
+                            <li><a href="#ai-family">AI vs ML vs DL vs GenAI</a></li>
+                            <li><a href="#kinds-of-ai">Narrow, general and super AI</a></li>
+                            <li><a href="#how-machines-learn">How machines learn</a></li>
+                            <li><a href="#learning-types">Types of learning</a></li>
+                            <li><a href="#neural-networks">Neural networks in one picture</a></li>
+                            <li><a href="#training-inference">Training vs inference</a></li>
+                            <li><a href="#gen-vs-disc">Discriminative vs generative models</a></li>
+                            <li><a href="#history">A short history of AI</a></li>
+                            <li><a href="#misconceptions">Common misconceptions</a></li>
+                            <li><a href="#reference">References</a></li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!---------sections start here ------------>
+                <hr>
+                <section>
+
+                    <h2 id="what-is-ai">What is Artificial Intelligence?</h2>
+                    <div class="ai-box ai-oneline">
+                        <span class="ai-box-title"><i class="bi bi-lightbulb"></i> In one line</span>
+                        Artificial Intelligence (AI) is the field of building computer systems that perform tasks which normally need human intelligence, such as understanding language, recognising images, making decisions and solving problems.
+                    </div>
+                    <p>The term was coined by John McCarthy in the 1955 proposal for the <b>Dartmouth Summer Research Project on Artificial Intelligence</b> (held in 1956), which set out to study the conjecture that "every aspect of learning or any other feature of intelligence can in principle be so precisely described that a machine can be made to simulate it."</p>
+                    <p>Today "AI" is used as an umbrella term. A chess engine, a spam filter, a face-unlock system on a phone and a chatbot like ChatGPT or Claude are all AI systems, but they work in very different ways. Russell and Norvig, in the standard textbook <i>Artificial Intelligence: A Modern Approach</i>, describe AI as the study of <b>agents</b> that perceive their environment and act to achieve goals as well as possible.</p>
+
+                    <div class="ai-box ai-analogy">
+                        <span class="ai-box-title"><i class="bi bi-chat-quote"></i> Analogy</span>
+                        Think of AI as "medicine": a broad field with many specialities. Machine learning is one speciality (like surgery), deep learning is a technique inside it (like keyhole surgery), and generative AI is one application of that technique.
+                    </div>
+
+                    <h2 id="ai-family">AI vs Machine Learning vs Deep Learning vs Generative AI</h2>
+                    <p>These four terms are nested inside each other, as the figure at the top of this page shows. Every deep learning system is a machine learning system, and every machine learning system is an AI system, but not the other way round.</p>
+                    <table>
+                        <thead>
+                            <tr><th>Term</th><th>What it means</th><th>How it gets its behaviour</th><th>Examples</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><b>Artificial Intelligence</b></td><td>Any technique that makes a machine act intelligently</td><td>Hand-written rules, search, logic, or learning from data</td><td>Chess engines, route planners, expert systems, all of the below</td></tr>
+                            <tr><td><b>Machine Learning (ML)</b></td><td>AI that <i>learns patterns from data</i> instead of being explicitly programmed</td><td>An algorithm fits a model to examples</td><td>Spam filters, credit scoring, recommendation systems, <a href="decision-tree.html">decision trees</a>, <a href="lightgbm.html">gradient boosting</a></td></tr>
+                            <tr><td><b>Deep Learning (DL)</b></td><td>ML using <i>neural networks with many layers</i></td><td>Learns its own features from raw data (pixels, audio, text)</td><td>Image recognition (<a href="cnn.html">CNNs</a>), speech recognition, machine translation</td></tr>
+                            <tr><td><b>Generative AI (GenAI)</b></td><td>Deep learning models that <i>create new content</i></td><td>Learns the distribution of its training data and samples from it</td><td>ChatGPT, Claude, Gemini (text); Stable Diffusion, DALL·E (images)</td></tr>
+                            <tr><td><b>Large Language Model (LLM)</b></td><td>A generative model trained on huge amounts of text to predict the next token</td><td>Transformer neural network, billions of parameters</td><td>GPT-4o, Claude, Llama, Mistral, Qwen (see <a href="llm.html">How LLMs work</a>)</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h2 id="kinds-of-ai">Narrow, general and super AI</h2>
+                    <p>AI is also classified by <b>how broad its abilities are</b>:</p>
+                    <ul>
+                        <li><b>Narrow AI (weak AI):</b> built for a specific task or a set of related tasks. <i>Every AI system that exists today is narrow AI</i>, including LLMs, even though they handle many language tasks.</li>
+                        <li><b>Artificial General Intelligence (AGI):</b> a hypothetical system that can learn and perform <i>any</i> intellectual task a human can, and transfer knowledge between domains. There is no agreed definition or test for it.</li>
+                        <li><b>Artificial Superintelligence (ASI):</b> a hypothetical system that exceeds human ability in practically every domain.</li>
+                    </ul>
+                    <div class="ai-box ai-tip">
+                        <span class="ai-box-title"><i class="bi bi-info-circle"></i> Note</span>
+                        You will also see AI described by <i>approach</i>: <b>symbolic AI</b> (rules and logic written by people, popular from the 1950s to the 1980s) and <b>connectionist</b> or <b>statistical AI</b> (learning from data, especially neural networks, which dominates today).
+                    </div>
+
+                    <h2 id="how-machines-learn">How machines learn: programming vs learning</h2>
+                    <p>In traditional programming, a person writes the rules. In machine learning, the person supplies examples with the correct answers, and the algorithm works out the rules (the <b>model</b>) by itself.</p>
+
+                    <figure class="ai-figure">
+                        <svg viewBox="0 0 860 300" role="img" aria-labelledby="f1t">
+                            <title id="f1t">Traditional programming compared with machine learning</title>
+                            <defs><marker id="f1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365643"/></marker></defs>
+                            <text x="215" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#26352f">Traditional programming</text>
+                            <text x="645" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#26352f">Machine learning</text>
+                            <line x1="430" y1="20" x2="430" y2="285" stroke="#dce3dc" stroke-width="2"/>
+                            <!-- left -->
+                            <rect x="20" y="70" width="120" height="50" rx="8" fill="#fff9df" stroke="#d0b654"/><text x="80" y="100" text-anchor="middle" font-size="14" fill="#26352f">Data</text>
+                            <rect x="20" y="160" width="120" height="50" rx="8" fill="#fff9df" stroke="#d0b654"/><text x="80" y="190" text-anchor="middle" font-size="14" fill="#26352f">Rules (code)</text>
+                            <rect x="175" y="110" width="110" height="60" rx="8" fill="#365643"/><text x="230" y="145" text-anchor="middle" font-size="14" fill="#fff">Computer</text>
+                            <rect x="320" y="115" width="95" height="50" rx="8" fill="#e9f1e9" stroke="#557a63"/><text x="367" y="145" text-anchor="middle" font-size="14" fill="#26352f">Answers</text>
+                            <line x1="140" y1="95" x2="173" y2="130" stroke="#365643" stroke-width="2" marker-end="url(#f1a)"/>
+                            <line x1="140" y1="185" x2="173" y2="152" stroke="#365643" stroke-width="2" marker-end="url(#f1a)"/>
+                            <line x1="285" y1="140" x2="318" y2="140" stroke="#365643" stroke-width="2" marker-end="url(#f1a)"/>
+                            <text x="215" y="250" text-anchor="middle" font-size="13" fill="#637168">A person writes: "if the email contains 'lottery' then spam"</text>
+                            <!-- right -->
+                            <rect x="450" y="70" width="120" height="50" rx="8" fill="#fff9df" stroke="#d0b654"/><text x="510" y="100" text-anchor="middle" font-size="14" fill="#26352f">Data</text>
+                            <rect x="450" y="160" width="120" height="50" rx="8" fill="#fff9df" stroke="#d0b654"/><text x="510" y="190" text-anchor="middle" font-size="14" fill="#26352f">Answers (labels)</text>
+                            <rect x="605" y="110" width="110" height="60" rx="8" fill="#365643"/><text x="660" y="137" text-anchor="middle" font-size="14" fill="#fff">Learning</text><text x="660" y="155" text-anchor="middle" font-size="14" fill="#fff">algorithm</text>
+                            <rect x="750" y="115" width="95" height="50" rx="8" fill="#e9f1e9" stroke="#557a63"/><text x="797" y="137" text-anchor="middle" font-size="14" fill="#26352f">Rules</text><text x="797" y="154" text-anchor="middle" font-size="12" fill="#637168">(the model)</text>
+                            <line x1="570" y1="95" x2="603" y2="130" stroke="#365643" stroke-width="2" marker-end="url(#f1a)"/>
+                            <line x1="570" y1="185" x2="603" y2="152" stroke="#365643" stroke-width="2" marker-end="url(#f1a)"/>
+                            <line x1="715" y1="140" x2="748" y2="140" stroke="#365643" stroke-width="2" marker-end="url(#f1a)"/>
+                            <text x="645" y="250" text-anchor="middle" font-size="13" fill="#637168">The algorithm sees 10,000 emails marked spam / not spam</text>
+                            <text x="645" y="268" text-anchor="middle" font-size="13" fill="#637168">and learns which patterns predict spam</text>
+                        </svg>
+                        <figcaption>Figure 1. In machine learning the rules are an output of training, not an input.</figcaption>
+                    </figure>
+
+                    <p>The learned model is a mathematical function with adjustable numbers called <b>parameters</b> (or <b>weights</b>). Training means finding the parameter values that make the model's predictions match the examples as closely as possible. For more depth, see my page on <a href="Machine-learning-fundamentals.html">Machine learning fundamentals</a>.</p>
+
+                    <h2 id="learning-types">Types of learning</h2>
+                    <table>
+                        <thead>
+                            <tr><th>Type</th><th>What the model gets</th><th>What it learns</th><th>Typical tasks</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><a href="supervised.html"><b>Supervised</b></a></td><td>Inputs <i>with</i> correct answers (labels)</td><td>A mapping from input to answer</td><td>Classification (spam / not spam), regression (house price)</td></tr>
+                            <tr><td><a href="unsupervised_learning.html"><b>Unsupervised</b></a></td><td>Inputs <i>without</i> labels</td><td>Structure hidden in the data</td><td>Clustering customers, <a href="pca-analysis.html">dimensionality reduction</a>, anomaly detection</td></tr>
+                            <tr><td><b>Self-supervised</b></td><td>Raw data; the labels are created from the data itself</td><td>General-purpose representations</td><td>Predict the next word (how LLMs are pre-trained), fill in a masked word (BERT)</td></tr>
+                            <tr><td><a href="reinforcement_learning.html"><b>Reinforcement</b></a></td><td>An environment that gives rewards or penalties</td><td>A strategy (policy) that maximises total reward</td><td>Game playing (AlphaGo), robotics, and RLHF for chatbots</td></tr>
+                        </tbody>
+                    </table>
+
+                    <figure class="ai-figure narrow">
+                        <svg viewBox="0 0 620 230" role="img" aria-labelledby="f2t">
+                            <title id="f2t">Reinforcement learning loop between agent and environment</title>
+                            <defs><marker id="f2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365643"/></marker></defs>
+                            <rect x="50" y="80" width="150" height="70" rx="10" fill="#365643"/><text x="125" y="120" text-anchor="middle" font-size="16" fill="#fff">Agent</text>
+                            <rect x="420" y="80" width="150" height="70" rx="10" fill="#e9f1e9" stroke="#557a63"/><text x="495" y="120" text-anchor="middle" font-size="16" fill="#26352f">Environment</text>
+                            <path d="M200 95 C 290 30, 330 30, 418 95" fill="none" stroke="#365643" stroke-width="2" marker-end="url(#f2a)"/>
+                            <text x="310" y="40" text-anchor="middle" font-size="14" fill="#26352f">action a<tspan baseline-shift="sub" font-size="10">t</tspan></text>
+                            <path d="M420 135 C 330 200, 290 200, 202 135" fill="none" stroke="#c7a942" stroke-width="2" marker-end="url(#f2a)"/>
+                            <text x="310" y="215" text-anchor="middle" font-size="14" fill="#26352f">new state s<tspan baseline-shift="sub" font-size="10">t+1</tspan> and reward r<tspan baseline-shift="sub" font-size="10">t+1</tspan></text>
+                        </svg>
+                        <figcaption>Figure 2. In reinforcement learning the agent learns by trial and error from rewards.</figcaption>
+                    </figure>
+
+                    <h2 id="neural-networks">Neural networks in one picture</h2>
+                    <p>Deep learning uses <b>artificial neural networks</b>, loosely inspired by neurons in the brain. Each artificial neuron computes a weighted sum of its inputs, adds a bias, and passes the result through a non-linear <a href="activation-fun.html">activation function</a> \(f\):</p>
+                    <p style="text-align:center;">\( y = f\left(\sum_{i=1}^{n} w_i x_i + b\right) \)</p>
+                    <p>Neurons are arranged in <b>layers</b>. "Deep" simply means there are many hidden layers between the input and the output. Modern LLMs are neural networks with tens to hundreds of layers and billions of weights.</p>
+
+                    <figure class="ai-figure">
+                        <svg viewBox="0 0 860 330" role="img" aria-labelledby="f3t">
+                            <title id="f3t">A feed-forward neural network with an input layer, two hidden layers and an output layer</title>
+                            <g stroke="#b9c8bb" stroke-width="1">
+                                <!-- input(3) -> h1(4) -->
+                                <line x1="150" y1="105" x2="350" y2="75"/><line x1="150" y1="105" x2="350" y2="135"/><line x1="150" y1="105" x2="350" y2="195"/><line x1="150" y1="105" x2="350" y2="255"/>
+                                <line x1="150" y1="165" x2="350" y2="75"/><line x1="150" y1="165" x2="350" y2="135"/><line x1="150" y1="165" x2="350" y2="195"/><line x1="150" y1="165" x2="350" y2="255"/>
+                                <line x1="150" y1="225" x2="350" y2="75"/><line x1="150" y1="225" x2="350" y2="135"/><line x1="150" y1="225" x2="350" y2="195"/><line x1="150" y1="225" x2="350" y2="255"/>
+                                <!-- h1(4) -> h2(4) -->
+                                <line x1="350" y1="75" x2="550" y2="75"/><line x1="350" y1="75" x2="550" y2="135"/><line x1="350" y1="75" x2="550" y2="195"/><line x1="350" y1="75" x2="550" y2="255"/>
+                                <line x1="350" y1="135" x2="550" y2="75"/><line x1="350" y1="135" x2="550" y2="135"/><line x1="350" y1="135" x2="550" y2="195"/><line x1="350" y1="135" x2="550" y2="255"/>
+                                <line x1="350" y1="195" x2="550" y2="75"/><line x1="350" y1="195" x2="550" y2="135"/><line x1="350" y1="195" x2="550" y2="195"/><line x1="350" y1="195" x2="550" y2="255"/>
+                                <line x1="350" y1="255" x2="550" y2="75"/><line x1="350" y1="255" x2="550" y2="135"/><line x1="350" y1="255" x2="550" y2="195"/><line x1="350" y1="255" x2="550" y2="255"/>
+                                <!-- h2(4) -> out(2) -->
+                                <line x1="550" y1="75" x2="750" y2="135"/><line x1="550" y1="75" x2="750" y2="195"/>
+                                <line x1="550" y1="135" x2="750" y2="135"/><line x1="550" y1="135" x2="750" y2="195"/>
+                                <line x1="550" y1="195" x2="750" y2="135"/><line x1="550" y1="195" x2="750" y2="195"/>
+                                <line x1="550" y1="255" x2="750" y2="135"/><line x1="550" y1="255" x2="750" y2="195"/>
+                            </g>
+                            <g fill="#fff9df" stroke="#d0b654" stroke-width="2"><circle cx="150" cy="105" r="18"/><circle cx="150" cy="165" r="18"/><circle cx="150" cy="225" r="18"/></g>
+                            <g fill="#e9f1e9" stroke="#557a63" stroke-width="2"><circle cx="350" cy="75" r="18"/><circle cx="350" cy="135" r="18"/><circle cx="350" cy="195" r="18"/><circle cx="350" cy="255" r="18"/>
+                                <circle cx="550" cy="75" r="18"/><circle cx="550" cy="135" r="18"/><circle cx="550" cy="195" r="18"/><circle cx="550" cy="255" r="18"/></g>
+                            <g fill="#365643"><circle cx="750" cy="135" r="18"/><circle cx="750" cy="195" r="18"/></g>
+                            <g font-size="14" text-anchor="middle" fill="#26352f">
+                                <text x="150" y="30" font-weight="700">Input layer</text><text x="150" y="300" fill="#637168">e.g. pixel values</text>
+                                <text x="450" y="30" font-weight="700">Hidden layers</text><text x="450" y="300" fill="#637168">learn features (edges → shapes → objects)</text>
+                                <text x="750" y="30" font-weight="700">Output layer</text><text x="750" y="300" fill="#637168">e.g. "cat" / "dog"</text>
+                            </g>
+                            <text x="60" y="110" font-size="13" fill="#637168">x₁</text><text x="60" y="170" font-size="13" fill="#637168">x₂</text><text x="60" y="230" font-size="13" fill="#637168">x₃</text>
+                        </svg>
+                        <figcaption>Figure 3. A small feed-forward network. Every line is a weight learned during training.</figcaption>
+                    </figure>
+                    <p>For a deeper treatment of neurons, back-propagation and optimisers, see my <a href="deep-learning.html">Deep learning</a> page.</p>
+
+                    <h2 id="training-inference">Training vs inference</h2>
+                    <p>Every ML model has two phases in its life:</p>
+                    <ul>
+                        <li><b>Training:</b> the model sees examples, measures how wrong it is with a <b>loss function</b>, and adjusts its weights using <b>gradient descent</b> and <b>back-propagation</b>. This is slow and expensive and happens once (or occasionally).</li>
+                        <li><b>Inference:</b> the trained model, with its weights fixed, is used to make predictions on new inputs. This is what happens every time you send a message to a chatbot.</li>
+                    </ul>
+                    <figure class="ai-figure">
+                        <svg viewBox="0 0 860 280" role="img" aria-labelledby="f4t">
+                            <title id="f4t">Training loop compared with inference</title>
+                            <defs><marker id="f4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365643"/></marker></defs>
+                            <text x="250" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#26352f">Training (weights change)</text>
+                            <rect x="20" y="60" width="120" height="50" rx="8" fill="#fff9df" stroke="#d0b654"/><text x="80" y="90" text-anchor="middle" font-size="13">Training data</text>
+                            <rect x="190" y="60" width="120" height="50" rx="8" fill="#365643"/><text x="250" y="90" text-anchor="middle" font-size="13" fill="#fff">Model</text>
+                            <rect x="360" y="60" width="120" height="50" rx="8" fill="#e9f1e9" stroke="#557a63"/><text x="420" y="90" text-anchor="middle" font-size="13">Prediction</text>
+                            <rect x="360" y="170" width="120" height="50" rx="8" fill="#fdf0ee" stroke="#c2665a"/><text x="420" y="192" text-anchor="middle" font-size="13">Loss</text><text x="420" y="209" text-anchor="middle" font-size="11" fill="#637168">(how wrong?)</text>
+                            <rect x="190" y="170" width="120" height="50" rx="8" fill="#eef4fa" stroke="#5b84a8"/><text x="250" y="192" text-anchor="middle" font-size="13">Update weights</text><text x="250" y="209" text-anchor="middle" font-size="11" fill="#637168">(gradient descent)</text>
+                            <line x1="140" y1="85" x2="188" y2="85" stroke="#365643" stroke-width="2" marker-end="url(#f4a)"/>
+                            <line x1="310" y1="85" x2="358" y2="85" stroke="#365643" stroke-width="2" marker-end="url(#f4a)"/>
+                            <line x1="420" y1="110" x2="420" y2="168" stroke="#365643" stroke-width="2" marker-end="url(#f4a)"/>
+                            <line x1="360" y1="195" x2="312" y2="195" stroke="#365643" stroke-width="2" marker-end="url(#f4a)"/>
+                            <line x1="250" y1="170" x2="250" y2="112" stroke="#365643" stroke-width="2" marker-end="url(#f4a)"/>
+                            <text x="250" y="255" text-anchor="middle" font-size="12" fill="#637168">repeated millions of times</text>
+                            <line x1="530" y1="20" x2="530" y2="265" stroke="#dce3dc" stroke-width="2"/>
+                            <text x="700" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#26352f">Inference (weights fixed)</text>
+                            <rect x="555" y="110" width="80" height="50" rx="8" fill="#fff9df" stroke="#d0b654"/><text x="595" y="140" text-anchor="middle" font-size="13">New input</text>
+                            <rect x="660" y="110" width="90" height="50" rx="8" fill="#365643"/><text x="705" y="132" text-anchor="middle" font-size="13" fill="#fff">Trained</text><text x="705" y="149" text-anchor="middle" font-size="13" fill="#fff">model</text>
+                            <rect x="775" y="110" width="75" height="50" rx="8" fill="#e9f1e9" stroke="#557a63"/><text x="812" y="140" text-anchor="middle" font-size="13">Output</text>
+                            <line x1="635" y1="135" x2="658" y2="135" stroke="#365643" stroke-width="2" marker-end="url(#f4a)"/>
+                            <line x1="750" y1="135" x2="773" y2="135" stroke="#365643" stroke-width="2" marker-end="url(#f4a)"/>
+                            <text x="700" y="200" text-anchor="middle" font-size="12" fill="#637168">fast, runs every time you use the model</text>
+                        </svg>
+                        <figcaption>Figure 4. Training adjusts weights in a loop; inference only uses them.</figcaption>
+                    </figure>
+                    <div class="ai-box ai-warning">
+                        <span class="ai-box-title"><i class="bi bi-exclamation-triangle"></i> Important consequence</span>
+                        A chatbot does <b>not</b> learn from your conversation by changing its weights. Within a conversation it only "remembers" what is in its <a href="working_with_llm.html#context-window">context window</a>. It may know nothing about events after its <b>training cutoff</b> date unless it is given tools such as web search.
+                    </div>
+
+                    <h2 id="gen-vs-disc">Discriminative vs generative models</h2>
+                    <table>
+                        <thead><tr><th></th><th>Discriminative model</th><th>Generative model</th></tr></thead>
+                        <tbody>
+                            <tr><td><b>Question it answers</b></td><td>"Which class does this input belong to?"</td><td>"What does data like this look like? Make a new one."</td></tr>
+                            <tr><td><b>Probability learned</b></td><td>\(P(y \mid x)\): label given input</td><td>\(P(x)\) or \(P(x \mid \text{prompt})\): the data itself</td></tr>
+                            <tr><td><b>Output</b></td><td>A label, score or number</td><td>New text, images, audio, code</td></tr>
+                            <tr><td><b>Examples</b></td><td><a href="logistic-regression.html">Logistic regression</a>, <a href="support-vector.html">SVM</a>, image classifiers, BERT classifiers</td><td>GPT, Claude, Llama, diffusion models, <a href="deep-learning.html">GANs</a>, VAEs</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h2 id="history">A short history of AI</h2>
+                    <figure class="ai-figure">
+                        <svg viewBox="0 0 860 330" role="img" aria-labelledby="f5t">
+                            <title id="f5t">Timeline of key milestones in AI from 1950 to 2022</title>
+                            <rect x="185" y="150" width="120" height="16" fill="#f3dcd8"/><text x="245" y="186" text-anchor="middle" font-size="11" fill="#a0493e">1st AI winter (~1974–80)</text>
+                            <rect x="395" y="150" width="75" height="16" fill="#f3dcd8"/><text x="432" y="186" text-anchor="middle" font-size="11" fill="#a0493e">2nd winter (~1987–93)</text>
+                            <line x1="30" y1="158" x2="835" y2="158" stroke="#365643" stroke-width="3"/>
+                            <g fill="#365643"><circle cx="40" cy="158" r="6"/><circle cx="80" cy="158" r="6"/><circle cx="155" cy="158" r="6"/><circle cx="370" cy="158" r="6"/><circle cx="510" cy="158" r="6"/><circle cx="640" cy="158" r="6"/><circle cx="685" cy="158" r="6"/><circle cx="715" cy="158" r="6"/><circle cx="745" cy="158" r="6"/><circle cx="790" cy="158" r="6"/><circle cx="825" cy="158" r="6"/></g>
+                            <g font-size="12" fill="#26352f">
+                                <text x="40" y="130" text-anchor="middle" font-weight="700">1950</text><text x="40" y="114" text-anchor="middle">Turing test</text>
+                                <text x="80" y="85" text-anchor="middle" font-weight="700">1956</text><text x="80" y="69" text-anchor="middle">Dartmouth:</text><text x="80" y="55" text-anchor="middle">"AI" named</text>
+                                <text x="155" y="130" text-anchor="middle" font-weight="700">1966</text><text x="155" y="114" text-anchor="middle">ELIZA chatbot</text>
+                                <text x="370" y="130" text-anchor="middle" font-weight="700">1986</text><text x="370" y="114" text-anchor="middle">Backpropagation</text><text x="370" y="100" text-anchor="middle">popularised</text>
+                                <text x="510" y="130" text-anchor="middle" font-weight="700">1997</text><text x="510" y="114" text-anchor="middle">Deep Blue beats</text><text x="510" y="100" text-anchor="middle">Kasparov</text>
+                                <text x="640" y="85" text-anchor="middle" font-weight="700">2012</text><text x="640" y="69" text-anchor="middle">AlexNet: deep</text><text x="640" y="55" text-anchor="middle">learning takes off</text>
+                                <text x="715" y="130" text-anchor="middle" font-weight="700">2016</text><text x="715" y="114" text-anchor="middle">AlphaGo</text>
+                                <text x="790" y="85" text-anchor="middle" font-weight="700">2020</text><text x="790" y="69" text-anchor="middle">GPT-3</text>
+                            </g>
+                            <g font-size="12" fill="#26352f">
+                                <text x="685" y="212" text-anchor="middle" font-weight="700">2013</text><text x="685" y="228" text-anchor="middle">word2vec</text>
+                                <text x="745" y="252" text-anchor="middle" font-weight="700">2017–18</text><text x="745" y="268" text-anchor="middle">Transformer,</text><text x="745" y="284" text-anchor="middle">BERT, GPT-1</text>
+                                <text x="825" y="212" text-anchor="middle" font-weight="700">2022</text><text x="825" y="228" text-anchor="middle">ChatGPT</text>
+                            </g>
+                            <g stroke="#b9c8bb"><line x1="685" y1="164" x2="685" y2="198"/><line x1="745" y1="164" x2="745" y2="238"/><line x1="825" y1="164" x2="825" y2="198"/></g>
+                            <text x="430" y="318" text-anchor="middle" font-size="12" fill="#637168">Not to scale. "AI winters" were periods of reduced funding and interest after expectations were not met.</text>
+                        </svg>
+                        <figcaption>Figure 5. Key milestones in the history of AI.</figcaption>
+                    </figure>
+                    <table>
+                        <thead><tr><th>Year</th><th>Milestone</th><th>Why it mattered</th></tr></thead>
+                        <tbody>
+                            <tr><td>1950</td><td>Alan Turing, "Computing Machinery and Intelligence"</td><td>Proposed the "imitation game" (Turing test) as a way to discuss machine intelligence</td></tr>
+                            <tr><td>1956</td><td>Dartmouth workshop</td><td>Founding event of AI as a research field</td></tr>
+                            <tr><td>1958</td><td>Rosenblatt's perceptron</td><td>An early trainable artificial neuron</td></tr>
+                            <tr><td>1966</td><td>ELIZA (Joseph Weizenbaum, MIT)</td><td>Early chatbot using pattern matching; people attributed understanding to it</td></tr>
+                            <tr><td>1980s</td><td>Expert systems</td><td>Rule-based AI in industry; hard to maintain, which contributed to the second AI winter</td></tr>
+                            <tr><td>1986</td><td>Rumelhart, Hinton &amp; Williams on back-propagation</td><td>Made training multi-layer neural networks practical</td></tr>
+                            <tr><td>1997</td><td>IBM Deep Blue defeats Garry Kasparov</td><td>Search-based AI beats the world chess champion</td></tr>
+                            <tr><td>2012</td><td>AlexNet wins ImageNet</td><td>Deep CNNs trained on GPUs cut image-recognition error sharply; start of the deep learning era</td></tr>
+                            <tr><td>2013</td><td>word2vec</td><td>Words represented as dense vectors (embeddings) that capture meaning</td></tr>
+                            <tr><td>2016</td><td>DeepMind AlphaGo defeats Lee Sedol</td><td>Deep learning + reinforcement learning masters Go</td></tr>
+                            <tr><td>2017</td><td>"Attention Is All You Need" (Transformer)</td><td>The architecture behind every modern LLM</td></tr>
+                            <tr><td>2018</td><td>BERT (Google) and GPT-1 (OpenAI)</td><td>Pre-train on large text, then adapt: the foundation-model approach</td></tr>
+                            <tr><td>2020</td><td>GPT-3 (175 billion parameters)</td><td>Showed that a large model can do new tasks from a few examples in the prompt</td></tr>
+                            <tr><td>2022</td><td>ChatGPT</td><td>Instruction-tuned chat model brought LLMs to the general public</td></tr>
+                            <tr><td>2023 →</td><td>GPT-4, Claude, Llama, Gemini, Mistral, Qwen …</td><td>Multimodal models, open-weight models, tool use and agents</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Key terms</h3>
+                    <ul class="ai-terms">
+                        <li><b>Model</b>A mathematical function learned from data that maps inputs to outputs.</li>
+                        <li><b>Parameters / weights</b>The numbers inside a model that are adjusted during training.</li>
+                        <li><b>Feature</b>A measurable property of the input used by the model.</li>
+                        <li><b>Label</b>The correct answer attached to a training example.</li>
+                        <li><b>Loss function</b>Measures how far the model's prediction is from the correct answer.</li>
+                        <li><b>Overfitting</b>Memorising the training data instead of learning patterns that generalise.</li>
+                        <li><b>Foundation model</b>A large model pre-trained on broad data that can be adapted to many tasks.</li>
+                        <li><b>Training cutoff</b>The date after which a model has no knowledge from its training data.</li>
+                    </ul>
+
+                    <h2 id="misconceptions">Common misconceptions</h2>
+                    <table>
+                        <thead><tr><th>Misconception</th><th>Reality</th></tr></thead>
+                        <tbody>
+                            <tr><td>"AI and machine learning are the same thing."</td><td>ML is one approach to AI. Rule-based and search-based systems are AI too.</td></tr>
+                            <tr><td>"Neural networks work like the human brain."</td><td>They are loosely inspired by neurons, but they are mathematical functions trained by calculus, not biological simulations.</td></tr>
+                            <tr><td>"The AI understands like a person."</td><td>Models learn statistical patterns. They can be very capable, but they can also fail in ways no human would.</td></tr>
+                            <tr><td>"More data always means a better model."</td><td>Data quality, relevance and labelling matter as much as quantity. Biased data gives biased models.</td></tr>
+                        </tbody>
+                    </table>
+                    <p>Next step: language is the domain where AI has advanced fastest recently. Continue with <a href="nlp.html">Natural Language Processing</a> and then <a href="llm.html">How LLMs work</a>.</p>
+                </section>
+
+                <!-------Reference ------->
+                <section id="reference" class="reference-section">
+                    <h2>References</h2>
+                    <div class="reference-block">
+                        <h4>Papers &amp; primary sources</h4>
+                        <ul>
+                            <li>A. M. Turing (1950). <a href="https://doi.org/10.1093/mind/LIX.236.433" target="_blank" rel="noopener noreferrer">Computing Machinery and Intelligence</a>. <i>Mind</i>, 59(236), 433–460.</li>
+                            <li>J. McCarthy, M. Minsky, N. Rochester, C. Shannon (1955). <a href="http://jmc.stanford.edu/articles/dartmouth/dartmouth.pdf" target="_blank" rel="noopener noreferrer">A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence</a>.</li>
+                            <li>D. E. Rumelhart, G. E. Hinton, R. J. Williams (1986). <a href="https://doi.org/10.1038/323533a0" target="_blank" rel="noopener noreferrer">Learning representations by back-propagating errors</a>. <i>Nature</i>, 323, 533–536.</li>
+                            <li>A. Krizhevsky, I. Sutskever, G. E. Hinton (2012). <a href="https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html" target="_blank" rel="noopener noreferrer">ImageNet Classification with Deep Convolutional Neural Networks</a> (AlexNet). NeurIPS.</li>
+                            <li>D. Silver et al. (2016). <a href="https://doi.org/10.1038/nature16961" target="_blank" rel="noopener noreferrer">Mastering the game of Go with deep neural networks and tree search</a>. <i>Nature</i>, 529, 484–489.</li>
+                        </ul>
+                    </div>
+                    <div class="reference-block">
+                        <h4>Books</h4>
+                        <ul>
+                            <li><strong>Artificial Intelligence: A Modern Approach</strong> (4th ed.) — Stuart Russell, Peter Norvig. <a href="https://aima.cs.berkeley.edu/" target="_blank" rel="noopener noreferrer">aima.cs.berkeley.edu</a></li>
+                            <li><strong>Deep Learning</strong> — Ian Goodfellow, Yoshua Bengio, Aaron Courville (MIT Press, 2016). Free online: <a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener noreferrer">deeplearningbook.org</a></li>
+                            <li><strong>Hands-On Machine Learning with Scikit-Learn, Keras &amp; TensorFlow</strong> — Aurélien Géron (O'Reilly)</li>
+                            <li><strong>The Master Algorithm</strong> — Pedro Domingos (non-technical overview of ML approaches)</li>
+                        </ul>
+                    </div>
+                    <div class="reference-block">
+                        <h4>Courses &amp; videos</h4>
+                        <ul>
+                            <li><a href="https://www.3blue1brown.com/topics/neural-networks" target="_blank" rel="noopener noreferrer">3Blue1Brown: Neural networks</a> (visual introduction)</li>
+                            <li><a href="https://www.elementsofai.com/" target="_blank" rel="noopener noreferrer">Elements of AI</a> (free introductory course, University of Helsinki)</li>
+                            <li><a href="https://www.deeplearning.ai/courses/ai-for-everyone/" target="_blank" rel="noopener noreferrer">AI For Everyone</a> — Andrew Ng, DeepLearning.AI</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <hr>
+
+                <div style="background-color: #f0f0f0; padding: 15px; border-radius: 5px;">
+                    <h3>Some other interesting things to know:</h3>
+                    <ul style="list-style-type: disc; margin-left: 30px;">
+                        <li>Visit my pages on <a href="machine-learning.html">Machine learning &amp; Deep learning</a></li>
+                        <li>Visit my website on <a href="Data-engineering.html">Data engineering</a></li>
+                        <li>Visit my website on <a href="sql-project.html">Data, Big Data, Data-modeling, Datawarehouse, SQL, cloud-compute.</a></li>
+                    </ul>
+                </div>
+                <p></p>
+
+                <div class="navigation">
+                    <a href="ai.html" class="clickable-box">
+                        <span class="arrow-left">AI content</span>
+                    </a>
+                    <a href="nlp.html" class="clickable-box">
+                        <span class="arrow-right">2. NLP</span>
+                    </a>
+                </div>
+            </div>
+        </section><!-- End Portfolio Details Section -->
+    </main><!-- End #main -->
+
+    <!-- ======= Footer ======= -->
+    <footer id="footer">
+        <div class="container">
+            <div class="copyright">
+                &copy; Copyright <strong><span>Arun</span></strong>
+            </div>
+        </div>
+    </footer><!-- End Footer -->
+
+    <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+    <!-- Vendor JS Files -->
+    <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+    <script src="assets/vendor/aos/aos.js"></script>
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+    <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+    <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="assets/vendor/typed.js/typed.umd.js"></script>
+    <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+    <script src="assets/vendor/php-email-form/validate.js"></script>
+
+    <!-- Template Main JS File -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/home-refresh.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("consent", "default", {
+    "analytics_storage": localStorage.getItem("cookie_consent") === "granted" ? "granted" : "denied"
+  });
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XMGK93QBQ0"></script>
+<script>
+  gtag("js", new Date());
+  gtag("config", "G-XMGK93QBQ0");
+</script>
+<script src="assets/js/cookie-consent.js" defer></script>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <title>Artificial Intelligence</title>
+    <meta content="Knowledge hub on Artificial Intelligence and Large Language Models: foundations, NLP, tokens, context, prompting, RAG, agents, MCP and responsible AI." name="description">
+    <meta content="artificial intelligence, AI, large language models, LLM, tokens, context window, RAG, agents" name="keywords">
+
+    <!-- Favicons -->
+    <link href="assets/img/Favicon-1.png" rel="icon">
+    <link href="assets/img/Favicon-1.png" rel="apple-touch-icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+    <!-- Vendor CSS Files -->
+    <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+    <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <!-- Creating a python code section-->
+    <link rel="stylesheet" href="assets/css/prism.css">
+    <script src="assets/js/prism.js"></script>
+
+    <!-- Template Main CSS File -->
+    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="assets/css/content-refresh.css" rel="stylesheet">
+    <link href="assets/css/ai-pages.css" rel="stylesheet">
+
+    <!-- To set the icon, visit https://fontawesome.com/account-->
+    <script src="https://kit.fontawesome.com/5d25c1efd3.js" crossorigin="anonymous"></script>
+    <!-- end of icon-->
+
+    <script type="text/javascript" async
+        src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+    </script>
+
+    <!-- =======================================================
+    * Template Name: iPortfolio
+    * Updated: Sep 18 2023 with Bootstrap v5.3.2
+    * Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
+    * Author: BootstrapMade.com
+    * License: https://bootstrapmade.com/license/
+    ======================================================== -->
+    <script data-goatcounter="https://arunp77.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+    <!-- ======= Mobile nav toggle button ======= -->
+    <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
+
+    <!-- ======= Header ======= -->
+    <header id="header">
+        <div class="d-flex flex-column">
+            <div class="profile">
+                <img src="assets/img/myphoto.jpeg" alt="" class="img-fluid rounded-circle">
+                <h1 class="text-light"><a href="index.html">Arun</a></h1>
+                <div class="social-links mt-3 text-center">
+                    <a href="https://www.linkedin.com/in/arunp77/" target="_blank" rel="noopener noreferrer" class="linkedin"><i class="bx bxl-linkedin"></i></a>
+                    <a href="https://github.com/arunp77" target="_blank" rel="noopener noreferrer" class="github"><i class="bx bxl-github"></i></a>
+                    <a href="https://twitter.com/arunp77_" target="_blank" rel="noopener noreferrer" class="twitter"><i class="bx bxl-twitter"></i></a>
+                    <a href="https://www.instagram.com/arunp77/" target="_blank" rel="noopener noreferrer" class="instagram"><i class="bx bxl-instagram"></i></a>
+                    <a href="https://arunp77.medium.com/" target="_blank" rel="noopener noreferrer" class="medium"><i class="bx bxl-medium"></i></a>
+                </div>
+            </div>
+            <nav id="navbar" class="nav-menu navbar">
+                <ul>
+                    <li><a href="index.html#hero" class="nav-link scrollto"><i class="bx bx-home"></i> <span>Home</span></a></li>
+                    <li><a href="index.html#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
+                    <li><a href="index.html#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>Resume</span></a></li>
+                    <li><a href="index.html#portfolio" class="nav-link scrollto active"><i class="bx bx-book-content"></i> <span>Portfolio</span></a></li>
+                    <li><a href="index.html#skills-and-tools" class="nav-link scrollto"><i class="bx bx-wrench"></i> <span>Skills and Tools</span></a></li>
+                    <li><a href="index.html#language" class="nav-link scrollto"><i class="bi bi-menu-up"></i> <span>Languages</span></a></li>
+                    <li><a href="index.html#awards" class="nav-link scrollto"><i class="bi bi-award-fill"></i> <span>Awards</span></a></li>
+                    <li><a href="index.html#professionalcourses" class="nav-link scrollto"><i class="bx bx-book-alt"></i> <span>Professional Certification</span></a></li>
+                    <li><a href="index.html#publications" class="nav-link scrollto"><i class="bx bx-news"></i> <span>Publications</span></a></li>
+                    <li><a href="index.html#extra-curricular" class="nav-link scrollto"><i class="bx bx-rocket"></i> <span>Extra-Curricular Activities</span></a></li>
+                </ul>
+            </nav><!-- .nav-menu -->
+        </div>
+    </header><!-- End Header -->
+
+<main id="main">
+
+    <!-- ======= Breadcrumbs ======= -->
+    <section id="breadcrumbs" class="breadcrumbs">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+          <h2>Artificial Intelligence &amp; LLMs</h2>
+          <ol>
+            <li><a href="index.html#portfolio" class="clickable-box">Go to portfolio</a></li>
+          </ol>
+        </div>
+      </div>
+    </section><!-- End Breadcrumbs -->
+
+        <!------  right dropdown menu ------->
+        <div class="right-side-list">
+            <div class="dropdown">
+                <button class="dropbtn" type="button" aria-expanded="false"><strong>Shortcuts</strong></button>
+                <div class="dropdown-content">
+                    <ul>
+                        <li><a href="ai.html"><i class="fas fa-brain"></i> AI content hub</a></li>
+                        <li><a href="foundation_ai.html"><i class="fas fa-seedling"></i> Foundations of AI</a></li>
+                        <li><a href="nlp.html"><i class="fas fa-language"></i> NLP</a></li>
+                        <li><a href="llm.html"><i class="fas fa-robot"></i> How LLMs work</a></li>
+                        <li><a href="working_with_llm.html"><i class="fas fa-comments"></i> Working with LLMs</a></li>
+                        <li><a href="building_ai_system.html"><i class="fas fa-cubes"></i> Building AI systems</a></li>
+                        <li><a href="practical_ai.html"><i class="fas fa-shield-alt"></i> Practical &amp; responsible AI</a></li>
+                        <li><a href="machine-learning.html"><i class="fas fa-project-diagram"></i> ML &amp; Deep learning</a></li>
+                        <li><a href="deep-learning.html"><i class="fas fa-network-wired"></i> Deep learning</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    <!-- ======= Portfolio Details Section ======= -->
+    <section id="portfolio-details" class="portfolio-details">
+      <div class="container">
+        <div class="row gy-4">
+
+          <div class="ai-hub-intro">
+            <p>This section explains the ideas behind modern AI and Large Language Models (LLMs) at a broad level, for anyone who wants to understand how tools like ChatGPT, Claude or local models work and how to use them well. Each page uses diagrams, tables and worked examples, and ends with references for further reading.</p>
+            <div class="ai-box ai-tip">
+              <span class="ai-box-title"><i class="bi bi-signpost-split"></i> Suggested learning path</span>
+              <ol>
+                <li><a href="foundation_ai.html">Foundations of AI</a>: the big picture and key vocabulary</li>
+                <li><a href="nlp.html">Natural Language Processing</a>: how computers handle human language</li>
+                <li><a href="llm.html">How LLMs work</a>: tokens, embeddings, transformers, training</li>
+                <li><a href="working_with_llm.html">Working with LLMs</a>: context windows, prompting, tool calling</li>
+                <li><a href="building_ai_system.html">Building AI systems</a>: RAG, agents, MCP, evaluation</li>
+                <li><a href="practical_ai.html">Practical &amp; responsible AI</a>: cost, local models, security, regulation</li>
+              </ol>
+            </div>
+            <p>For classical machine learning and neural-network fundamentals, see <a href="machine-learning.html">Machine Learning &amp; Deep Learning</a>.</p>
+          </div>
+
+          <!-- ========== Foundations section ========== -->
+          <section id="ai-foundations" class="portfolio">
+            <div class="container">
+              <div class="section-title">
+                <h2>Foundations</h2>
+              </div>
+              <ol class="portfolio-list row portfolio-container" data-aos="fade-up" data-aos-delay="100">
+                <li class="col-lg-4 col-md-6 portfolio-item filter-AI">
+                  <div class="tooltip-container">
+                    <a href="foundation_ai.html">
+                      <div class="portfolio-wrap">
+                        <img src="assets/img/ai/icon-foundation.svg" class="img-fluid" alt="Foundations of AI" style="width: 200px; height: 200px;">
+                        <p class="portfolio-title">Foundations of AI</p>
+                      </div>
+                      <div class="tooltip-text">
+                        What AI is; how AI, machine learning, deep learning and generative AI relate; how machines learn; a short history of AI.
+                      </div>
+                    </a>
+                  </div>
+                </li>
+                <li class="col-lg-4 col-md-6 portfolio-item filter-AI">
+                  <div class="tooltip-container">
+                    <a href="nlp.html">
+                      <div class="portfolio-wrap">
+                        <img src="assets/img/machine-ln/ai-nlp.png" class="img-fluid" alt="Natural Language Processing (NLP)" style="width: 200px; height: 200px;">
+                        <p class="portfolio-title">Natural Language Processing (NLP)</p>
+                      </div>
+                      <div class="tooltip-text">
+                        Techniques for analysing and understanding human language data, enabling meaningful interaction between humans and machines.
+                      </div>
+                    </a>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </section>
+          <!-- ========== End Foundations section ========== -->
+
+          <!-- ========== Large Language Models section ========== -->
+          <section id="ai-llm" class="portfolio">
+            <div class="container">
+              <div class="section-title">
+                <h2>Large Language Models</h2>
+              </div>
+              <ol class="portfolio-list row portfolio-container" data-aos="fade-up" data-aos-delay="100">
+                <li class="col-lg-4 col-md-6 portfolio-item filter-AI">
+                  <div class="tooltip-container">
+                    <a href="llm.html">
+                      <div class="portfolio-wrap">
+                        <img src="assets/img/ai/icon-llm.svg" class="img-fluid" alt="How LLMs work" style="width: 200px; height: 200px;">
+                        <p class="portfolio-title">How LLMs work</p>
+                      </div>
+                      <div class="tooltip-text">
+                        Tokens, embeddings, transformers and attention, how LLMs are trained, and how they generate text (temperature, top-p).
+                      </div>
+                    </a>
+                  </div>
+                </li>
+                <li class="col-lg-4 col-md-6 portfolio-item filter-AI">
+                  <div class="tooltip-container">
+                    <a href="working_with_llm.html">
+                      <div class="portfolio-wrap">
+                        <img src="assets/img/ai/icon-working.svg" class="img-fluid" alt="Working with LLMs" style="width: 200px; height: 200px;">
+                        <p class="portfolio-title">Working with LLMs</p>
+                      </div>
+                      <div class="tooltip-text">
+                        Context windows, context engineering, prompt engineering, hallucinations, structured output and tool calling.
+                      </div>
+                    </a>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </section>
+          <!-- ========== End Large Language Models section ========== -->
+
+          <!-- ========== Building &amp; using AI in practice section ========== -->
+          <section id="ai-systems" class="portfolio">
+            <div class="container">
+              <div class="section-title">
+                <h2>Building &amp; using AI in practice</h2>
+              </div>
+              <ol class="portfolio-list row portfolio-container" data-aos="fade-up" data-aos-delay="100">
+                <li class="col-lg-4 col-md-6 portfolio-item filter-AI">
+                  <div class="tooltip-container">
+                    <a href="building_ai_system.html">
+                      <div class="portfolio-wrap">
+                        <img src="assets/img/ai/icon-building.svg" class="img-fluid" alt="Building AI systems" style="width: 200px; height: 200px;">
+                        <p class="portfolio-title">Building AI systems</p>
+                      </div>
+                      <div class="tooltip-text">
+                        RAG, vector search, AI agents, the Model Context Protocol (MCP), fine-tuning with LoRA, and evaluation.
+                      </div>
+                    </a>
+                  </div>
+                </li>
+                <li class="col-lg-4 col-md-6 portfolio-item filter-AI">
+                  <div class="tooltip-container">
+                    <a href="practical_ai.html">
+                      <div class="portfolio-wrap">
+                        <img src="assets/img/ai/icon-practical.svg" class="img-fluid" alt="Practical &amp; responsible AI" style="width: 200px; height: 200px;">
+                        <p class="portfolio-title">Practical &amp; responsible AI</p>
+                      </div>
+                      <div class="tooltip-text">
+                        Choosing models, running them locally, memory and quantization, cost and latency, AI security, privacy and the EU AI Act.
+                      </div>
+                    </a>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </section>
+          <!-- ========== End Building &amp; using AI in practice section ========== -->
+
+        <section id="ai-reference" class="reference-section">
+          <h3>References</h3>
+
+          <div class="reference-block">
+            <h4>Repositories</h4>
+            <ul>
+              <li><a href="https://github.com/arunp77/Natural-Language-Processing-Journey" target="_blank" rel="noopener noreferrer">Natural Language Processing Journey (GitHub)</a></li>
+              <li><a href="https://github.com/arunp77/Machine-Learning" target="_blank" rel="noopener noreferrer">Machine Learning GitHub Repository</a></li>
+            </ul>
+          </div>
+
+          <div class="reference-block">
+            <h4>Books</h4>
+            <ul>
+              <li><strong>Artificial Intelligence: A Modern Approach</strong> — Stuart Russell, Peter Norvig</li>
+              <li><strong>Build a Large Language Model (From Scratch)</strong> — Sebastian Raschka</li>
+              <li><strong>Hands-On Large Language Models</strong> — Jay Alammar, Maarten Grootendorst</li>
+              <li><strong>AI Engineering</strong> — Chip Huyen</li>
+            </ul>
+          </div>
+
+          <div class="reference-block">
+            <h4>Tutorials &amp; Learning Paths</h4>
+            <ul>
+              <li><a href="https://www.elementsofai.com/" target="_blank" rel="noopener noreferrer">Elements of AI</a> (free introductory course)</li>
+              <li><a href="https://huggingface.co/learn/llm-course" target="_blank" rel="noopener noreferrer">Hugging Face LLM Course</a></li>
+              <li><a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noopener noreferrer">The Illustrated Transformer</a> — Jay Alammar</li>
+              <li><a href="https://www.3blue1brown.com/topics/neural-networks" target="_blank" rel="noopener noreferrer">3Blue1Brown: Neural networks</a></li>
+            </ul>
+          </div>
+
+          <div class="navigation">
+            <a href="index.html#portfolio" class="clickable-box">← Portfolio</a>
+            <a href="foundation_ai.html" class="clickable-box">Start: Foundations of AI →</a>
+          </div>
+        </section>
+
+        </div>
+      </div>
+    </section><!-- End Portfolio Details Section -->
+</main><!-- End #main -->
+
+    <!-- ======= Footer ======= -->
+    <footer id="footer">
+        <div class="container">
+            <div class="copyright">
+                &copy; Copyright <strong><span>Arun</span></strong>
+            </div>
+        </div>
+    </footer><!-- End Footer -->
+
+    <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+    <!-- Vendor JS Files -->
+    <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+    <script src="assets/vendor/aos/aos.js"></script>
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+    <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+    <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="assets/vendor/typed.js/typed.umd.js"></script>
+    <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+    <script src="assets/vendor/php-email-form/validate.js"></script>
+
+    <!-- Template Main JS File -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/home-refresh.js"></script>
+
+</body>
+
+</html>

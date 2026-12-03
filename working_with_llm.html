@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("consent", "default", {
+    "analytics_storage": localStorage.getItem("cookie_consent") === "granted" ? "granted" : "denied"
+  });
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XMGK93QBQ0"></script>
+<script>
+  gtag("js", new Date());
+  gtag("config", "G-XMGK93QBQ0");
+</script>
+<script src="assets/js/cookie-consent.js" defer></script>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <title>Working with LLMs</title>
+    <meta content="Context windows, context engineering, prompt engineering, hallucinations, structured output and tool calling." name="description">
+    <meta content="artificial intelligence, AI, large language models, LLM, tokens, context window, RAG, agents" name="keywords">
+
+    <!-- Favicons -->
+    <link href="assets/img/Favicon-1.png" rel="icon">
+    <link href="assets/img/Favicon-1.png" rel="apple-touch-icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+    <!-- Vendor CSS Files -->
+    <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+    <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <!-- Creating a python code section-->
+    <link rel="stylesheet" href="assets/css/prism.css">
+    <script src="assets/js/prism.js"></script>
+
+    <!-- Template Main CSS File -->
+    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="assets/css/content-refresh.css" rel="stylesheet">
+    <link href="assets/css/ai-pages.css" rel="stylesheet">
+
+    <!-- To set the icon, visit https://fontawesome.com/account-->
+    <script src="https://kit.fontawesome.com/5d25c1efd3.js" crossorigin="anonymous"></script>
+    <!-- end of icon-->
+
+    <script type="text/javascript" async
+        src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+    </script>
+
+    <!-- =======================================================
+    * Template Name: iPortfolio
+    * Updated: Sep 18 2023 with Bootstrap v5.3.2
+    * Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
+    * Author: BootstrapMade.com
+    * License: https://bootstrapmade.com/license/
+    ======================================================== -->
+    <script data-goatcounter="https://arunp77.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+    <!-- ======= Mobile nav toggle button ======= -->
+    <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
+
+    <!-- ======= Header ======= -->
+    <header id="header">
+        <div class="d-flex flex-column">
+            <div class="profile">
+                <img src="assets/img/myphoto.jpeg" alt="" class="img-fluid rounded-circle">
+                <h1 class="text-light"><a href="index.html">Arun</a></h1>
+                <div class="social-links mt-3 text-center">
+                    <a href="https://www.linkedin.com/in/arunp77/" target="_blank" rel="noopener noreferrer" class="linkedin"><i class="bx bxl-linkedin"></i></a>
+                    <a href="https://github.com/arunp77" target="_blank" rel="noopener noreferrer" class="github"><i class="bx bxl-github"></i></a>
+                    <a href="https://twitter.com/arunp77_" target="_blank" rel="noopener noreferrer" class="twitter"><i class="bx bxl-twitter"></i></a>
+                    <a href="https://www.instagram.com/arunp77/" target="_blank" rel="noopener noreferrer" class="instagram"><i class="bx bxl-instagram"></i></a>
+                    <a href="https://arunp77.medium.com/" target="_blank" rel="noopener noreferrer" class="medium"><i class="bx bxl-medium"></i></a>
+                </div>
+            </div>
+            <nav id="navbar" class="nav-menu navbar">
+                <ul>
+                    <li><a href="index.html#hero" class="nav-link scrollto"><i class="bx bx-home"></i> <span>Home</span></a></li>
+                    <li><a href="index.html#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
+                    <li><a href="index.html#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>Resume</span></a></li>
+                    <li><a href="index.html#portfolio" class="nav-link scrollto active"><i class="bx bx-book-content"></i> <span>Portfolio</span></a></li>
+                    <li><a href="index.html#skills-and-tools" class="nav-link scrollto"><i class="bx bx-wrench"></i> <span>Skills and Tools</span></a></li>
+                    <li><a href="index.html#language" class="nav-link scrollto"><i class="bi bi-menu-up"></i> <span>Languages</span></a></li>
+                    <li><a href="index.html#awards" class="nav-link scrollto"><i class="bi bi-award-fill"></i> <span>Awards</span></a></li>
+                    <li><a href="index.html#professionalcourses" class="nav-link scrollto"><i class="bx bx-book-alt"></i> <span>Professional Certification</span></a></li>
+                    <li><a href="index.html#publications" class="nav-link scrollto"><i class="bx bx-news"></i> <span>Publications</span></a></li>
+                    <li><a href="index.html#extra-curricular" class="nav-link scrollto"><i class="bx bx-rocket"></i> <span>Extra-Curricular Activities</span></a></li>
+                </ul>
+            </nav><!-- .nav-menu -->
+        </div>
+    </header><!-- End Header -->
+
+    <main id="main">
+
+        <!-- ======= Breadcrumbs ======= -->
+        <section id="breadcrumbs" class="breadcrumbs">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h2>Working with LLMs</h2>
+                    <ol>
+                        <li><a href="ai.html" class="clickable-box">AI content</a></li>
+                        <li><a href="index.html#portfolio" class="clickable-box">Portfolio section</a></li>
+                    </ol>
+                </div>
+            </div>
+        </section><!-- End Breadcrumbs -->
+
+        <!------  right dropdown menu ------->
+        <div class="right-side-list">
+            <div class="dropdown">
+                <button class="dropbtn" type="button" aria-expanded="false"><strong>Shortcuts</strong></button>
+                <div class="dropdown-content">
+                    <ul>
+                        <li><a href="ai.html"><i class="fas fa-brain"></i> AI content hub</a></li>
+                        <li><a href="foundation_ai.html"><i class="fas fa-seedling"></i> Foundations of AI</a></li>
+                        <li><a href="nlp.html"><i class="fas fa-language"></i> NLP</a></li>
+                        <li><a href="llm.html"><i class="fas fa-robot"></i> How LLMs work</a></li>
+                        <li><a href="working_with_llm.html"><i class="fas fa-comments"></i> Working with LLMs</a></li>
+                        <li><a href="building_ai_system.html"><i class="fas fa-cubes"></i> Building AI systems</a></li>
+                        <li><a href="practical_ai.html"><i class="fas fa-shield-alt"></i> Practical &amp; responsible AI</a></li>
+                        <li><a href="machine-learning.html"><i class="fas fa-project-diagram"></i> ML &amp; Deep learning</a></li>
+                        <li><a href="deep-learning.html"><i class="fas fa-network-wired"></i> Deep learning</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======= Portfolio Details Section ======= -->
+        <section id="portfolio-details" class="portfolio-details ai-page">
+            <div class="container">
+                <div class="row gy-4">
+                    <h1>Working with LLMs</h1>
+                    <div class="col-lg-8">
+                        <figure>
+                            <img src="assets/img/ai/working_with_llm.svg" alt="Everything the model knows about your task has to fit in the context window" style="max-width: 100%; height: auto;">
+                            <figcaption style="text-align: center;">Everything the model knows about your task has to fit in the context window</figcaption>
+                        </figure>
+                        <ul class="ai-path">
+                            <li><a href="foundation_ai.html">1. Foundations of AI</a></li>
+                            <li><a href="nlp.html">2. NLP</a></li>
+                            <li><a href="llm.html">3. How LLMs work</a></li>
+                            <li><span class="current">4. Working with LLMs</span></li>
+                            <li><a href="building_ai_system.html">5. Building AI systems</a></li>
+                            <li><a href="practical_ai.html">6. Practical & responsible AI</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-4 grey-box">
+                        <h3>Content</h3>
+                        <ol class="content-list">
+                            <li><a href="#chat-format">How a chat request looks</a></li>
+                            <li><a href="#context-window">The context window</a></li>
+                            <li><a href="#token-budget">Token budget</a></li>
+                            <li><a href="#long-context">Long context pitfalls</a></li>
+                            <li><a href="#context-engineering">Context engineering</a></li>
+                            <li><a href="#prompting">Prompt engineering</a></li>
+                            <li><a href="#prompt-techniques">Prompting techniques</a></li>
+                            <li><a href="#hallucinations">Hallucinations & grounding</a></li>
+                            <li><a href="#structured-output">Structured output</a></li>
+                            <li><a href="#tool-calling">Tool (function) calling</a></li>
+                            <li><a href="#settings">Choosing settings</a></li>
+                            <li><a href="#misconceptions">Common misconceptions</a></li>
+                            <li><a href="#reference">References</a></li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!---------sections start here ------------>
+                <hr>
+                <section>
+
+                    <div class="ai-box ai-oneline">
+                        <span class="ai-box-title"><i class="bi bi-lightbulb"></i> In one line</span>
+                        An LLM only knows two things when it answers you: what it learned in training, and <b>what is in its context window right now</b>. Working well with LLMs is mostly about putting the right information into that window, in the right form.
+                    </div>
+
+                    <h2 id="chat-format">How a chat request looks</h2>
+                    <p>When you use a chat app or an LLM API, your message is not sent alone. The application builds a list of <b>messages</b>, each with a <b>role</b>, and sends the whole list to the model every time.</p>
+                    <table>
+                        <thead><tr><th>Role</th><th>Written by</th><th>Purpose</th></tr></thead>
+                        <tbody>
+                            <tr><td><b>system</b></td><td>The developer of the app</td><td>Sets behaviour, persona, rules and background ("You are a helpful assistant for EUMETSAT data users…")</td></tr>
+                            <tr><td><b>user</b></td><td>The person</td><td>Questions and instructions</td></tr>
+                            <tr><td><b>assistant</b></td><td>The model</td><td>Previous replies, sent back so the model "remembers" the conversation</td></tr>
+                            <tr><td><b>tool</b></td><td>The application</td><td>Results of tool or function calls (search results, database rows, calculations)</td></tr>
+                        </tbody>
+                    </table>
+                    <pre class="language-python"><code class="language-python">messages = [
+    {"role": "system",    "content": "You are a concise assistant for satellite data questions."},
+    {"role": "user",      "content": "What is a Level-1B product?"},
+    {"role": "assistant", "content": "Calibrated, geolocated radiances at full resolution ..."},
+    {"role": "user",      "content": "And Level-2?"}   # the model sees ALL of the above
+]</code></pre>
+                    <div class="ai-box ai-warning">
+                        <span class="ai-box-title"><i class="bi bi-exclamation-triangle"></i> LLMs are stateless</span>
+                        The model itself keeps no memory between requests. A chatbot "remembers" earlier turns only because the app re-sends the history each time. "Memory" features in chat apps work by saving notes and inserting them into the context of later conversations.
+                    </div>
+
+                    <h2 id="context-window">The context window</h2>
+                    <p>The <b>context window</b> is the maximum number of <a href="llm.html#tokens">tokens</a> the model can process in one request: <b>input and output together</b>. Everything the model uses to answer must fit inside it.</p>
+                    <figure class="ai-figure">
+                        <svg viewBox="0 0 860 250" role="img" aria-labelledby="w1t">
+                            <title id="w1t">What fills a context window: system prompt, tool definitions, retrieved documents, conversation history, current message and space for the answer</title>
+                            <text x="20" y="30" font-size="15" font-weight="700" fill="#26352f">Context window (e.g. 128,000 tokens)</text>
+                            <rect x="20" y="50" width="820" height="70" rx="8" fill="#fff" stroke="#365643" stroke-width="2"/>
+                            <rect x="22" y="52" width="90" height="66" fill="#365643"/>
+                            <rect x="112" y="52" width="80" height="66" fill="#557a63"/>
+                            <rect x="192" y="52" width="250" height="66" fill="#c7a942"/>
+                            <rect x="442" y="52" width="230" height="66" fill="#8fb09a"/>
+                            <rect x="672" y="52" width="48" height="66" fill="#5b84a8"/>
+                            <rect x="720" y="52" width="118" height="66" fill="#f4f5f2" stroke="#b9c8bb" stroke-dasharray="5 4"/>
+                            <g font-size="12" fill="#fff" text-anchor="middle">
+                                <text x="67" y="82">System</text><text x="67" y="98">prompt</text>
+                                <text x="152" y="82">Tool</text><text x="152" y="98">definitions</text>
+                                <text x="317" y="82">Retrieved documents,</text><text x="317" y="98">files, search results</text>
+                                <text x="557" y="82">Conversation history</text><text x="557" y="98">(earlier turns)</text>
+                                <text x="696" y="82">New</text><text x="696" y="98">msg</text>
+                            </g>
+                            <text x="779" y="82" font-size="12" text-anchor="middle" fill="#26352f">Space for</text><text x="779" y="98" font-size="12" text-anchor="middle" fill="#26352f">the answer</text>
+                            <line x1="22" y1="140" x2="718" y2="140" stroke="#365643" stroke-width="2"/><text x="370" y="158" text-anchor="middle" font-size="12" fill="#365643">input tokens (you pay for these on every request)</text>
+                            <line x1="722" y1="140" x2="838" y2="140" stroke="#c2665a" stroke-width="2"/><text x="780" y="158" text-anchor="middle" font-size="12" fill="#a0493e">output tokens</text>
+                            <text x="430" y="195" text-anchor="middle" font-size="13" fill="#26352f">If input + output exceeds the window, the request fails or old content must be removed or summarised.</text>
+                            <text x="430" y="220" text-anchor="middle" font-size="12" fill="#637168">Proportions are illustrative and vary by application.</text>
+                        </svg>
+                        <figcaption>Figure 1. The context window is shared by everything the model needs, including its own answer.</figcaption>
+                    </figure>
+                    <p>Context windows have grown quickly:</p>
+                    <table>
+                        <thead><tr><th>Model (release year)</th><th>Context window</th><th>Roughly equals</th></tr></thead>
+                        <tbody>
+                            <tr><td>GPT-3 (2020)</td><td>2,048 tokens</td><td>~1,500 words, a few pages</td></tr>
+                            <tr><td>GPT-3.5 / ChatGPT (2022)</td><td>4,096 tokens</td><td>~3,000 words</td></tr>
+                            <tr><td>GPT-4 (2023)</td><td>8,192 / 32,768 tokens</td><td>~6,000 / ~25,000 words</td></tr>
+                            <tr><td>Claude 2.1 (2023)</td><td>200,000 tokens</td><td>~150,000 words, a long novel</td></tr>
+                            <tr><td>Llama 3.1 (2024)</td><td>128,000 tokens</td><td>~96,000 words</td></tr>
+                            <tr><td>Gemini 1.5 Pro (2024)</td><td>1,000,000 tokens (later 2M)</td><td>Several books, hours of transcripts, a whole codebase</td></tr>
+                        </tbody>
+                    </table>
+                    <p>Note that there is usually a separate, smaller limit on <b>output</b> tokens (often a few thousand to tens of thousands), so a model with a 200k window cannot necessarily write a 200k-token reply.</p>
+
+                    <h2 id="token-budget">Thinking in a token budget</h2>
+                    <p>Treat the context window like a budget. A worked example for a 128,000-token window:</p>
+                    <table>
+                        <thead><tr><th>Item</th><th>Tokens</th></tr></thead>
+                        <tbody>
+                            <tr><td>System prompt with rules and examples</td><td>2,000</td></tr>
+                            <tr><td>Definitions of 10 tools</td><td>3,000</td></tr>
+                            <tr><td>A 40-page PDF report (~20,000 words)</td><td>~27,000</td></tr>
+                            <tr><td>Conversation so far (20 turns)</td><td>12,000</td></tr>
+                            <tr><td>Reserved for the answer</td><td>4,000</td></tr>
+                            <tr><td><b>Total used</b></td><td><b>~48,000 (37%)</b></td></tr>
+                        </tbody>
+                    </table>
+                    <p>Because the whole context is re-sent on every turn, a long conversation gets slower and more expensive with each message. Many APIs offer <b>prompt caching</b>, which makes re-sending an unchanged prefix (such as a long system prompt or document) much cheaper and faster.</p>
+
+                    <h2 id="long-context">Long context pitfalls</h2>
+                    <p>A bigger window does not mean the model uses every part of it equally well. Liu et al. (2023), <i>"Lost in the Middle"</i>, found that models were best at using information placed at the <b>beginning or end</b> of a long input and noticeably worse when the key fact was in the <b>middle</b>. Newer models have improved, but the general advice still holds.</p>
+                    <figure class="ai-figure narrow">
+                        <svg viewBox="0 0 620 300" role="img" aria-labelledby="w2t">
+                            <title id="w2t">U-shaped curve: accuracy is highest when relevant information is at the start or end of the context</title>
+                            <line x1="70" y1="240" x2="590" y2="240" stroke="#637168"/><line x1="70" y1="240" x2="70" y2="30" stroke="#637168"/>
+                            <path d="M90 60 C 200 190, 460 200, 570 85" fill="none" stroke="#557a63" stroke-width="4"/>
+                            <circle cx="90" cy="60" r="5" fill="#365643"/><circle cx="330" cy="178" r="5" fill="#c2665a"/><circle cx="570" cy="85" r="5" fill="#365643"/>
+                            <text x="330" y="208" text-anchor="middle" font-size="12" fill="#a0493e">key fact buried in the middle</text>
+                            <text x="330" y="275" text-anchor="middle" font-size="13" fill="#26352f">Position of the relevant information in the context →</text>
+                            <text x="90" y="258" text-anchor="middle" font-size="12" fill="#637168">start</text><text x="570" y="258" text-anchor="middle" font-size="12" fill="#637168">end</text>
+                            <text x="40" y="140" text-anchor="middle" font-size="13" fill="#26352f" transform="rotate(-90 40 140)">Answer accuracy</text>
+                        </svg>
+                        <figcaption>Figure 2. Qualitative shape of the "lost in the middle" effect (Liu et al., 2023).</figcaption>
+                    </figure>
+                    <ul>
+                        <li><b>Context rot / distraction:</b> irrelevant text lowers answer quality, even when the right fact is present.</li>
+                        <li><b>Cost and latency</b> grow with every input token.</li>
+                        <li><b>Conflicting information</b> in the context (old and new versions of a document) confuses the model.</li>
+                    </ul>
+
+                    <h2 id="context-engineering">Context engineering</h2>
+                    <p><b>Context engineering</b> is the practice of deciding exactly what goes into the context window for each model call: instructions, examples, retrieved knowledge, tool results, memory and history. It is the broader successor to "prompt engineering", and it matters most for <a href="building_ai_system.html#agents">agents</a> that run for many steps.</p>
+                    <table>
+                        <thead><tr><th>Strategy</th><th>What it means</th><th>Example</th></tr></thead>
+                        <tbody>
+                            <tr><td><b>Select</b></td><td>Include only what is relevant to this step</td><td>Retrieve the 5 most relevant document chunks instead of pasting the whole manual (<a href="building_ai_system.html#rag">RAG</a>)</td></tr>
+                            <tr><td><b>Compress</b></td><td>Summarise or trim what you keep</td><td>Replace 50 old chat turns with a 300-token summary</td></tr>
+                            <tr><td><b>Order</b></td><td>Put the most important material where the model uses it best</td><td>Documents first, the question and instructions at the end</td></tr>
+                            <tr><td><b>Write to memory</b></td><td>Store information outside the window and bring it back when needed</td><td>Save a project's decisions in a notes file that is re-read later</td></tr>
+                            <tr><td><b>Isolate</b></td><td>Split work so each call has a small, focused context</td><td>A sub-agent researches a question and returns only a short conclusion</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h2 id="prompting">Prompt engineering</h2>
+                    <p>A <b>prompt</b> is the input you give the model. Good prompts are clear and specific, the way a good brief to a new colleague is clear and specific. A useful structure:</p>
+                    <figure class="ai-figure">
+                        <svg viewBox="0 0 860 260" role="img" aria-labelledby="w3t">
+                            <title id="w3t">Anatomy of a good prompt: role, task, context, examples, output format and constraints</title>
+                            <g font-size="13">
+                                <rect x="20" y="20" width="820" height="32" rx="6" fill="#365643"/><text x="35" y="41" fill="#fff"><tspan font-weight="700">Role</tspan>: You are an experienced IV&amp;V engineer reviewing software requirements.</text>
+                                <rect x="20" y="58" width="820" height="32" rx="6" fill="#557a63"/><text x="35" y="79" fill="#fff"><tspan font-weight="700">Task</tspan>: Check each requirement below for ambiguity and testability.</text>
+                                <rect x="20" y="96" width="820" height="32" rx="6" fill="#c7a942"/><text x="35" y="117" fill="#fff"><tspan font-weight="700">Context</tspan>: &lt;requirements&gt; REQ-001 The system shall respond quickly. … &lt;/requirements&gt;</text>
+                                <rect x="20" y="134" width="820" height="32" rx="6" fill="#8fb09a"/><text x="35" y="155" fill="#fff"><tspan font-weight="700">Example</tspan>: "respond quickly" → ambiguous; suggest "within 2 s for 95% of requests".</text>
+                                <rect x="20" y="172" width="820" height="32" rx="6" fill="#5b84a8"/><text x="35" y="193" fill="#fff"><tspan font-weight="700">Format</tspan>: Return a table with columns: ID | Issue | Suggested rewrite.</text>
+                                <rect x="20" y="210" width="820" height="32" rx="6" fill="#a0493e"/><text x="35" y="231" fill="#fff"><tspan font-weight="700">Constraints</tspan>: Do not invent requirements. If a requirement is fine, write "OK".</text>
+                            </g>
+                        </svg>
+                        <figcaption>Figure 3. Six building blocks of a clear prompt. Not every prompt needs all six.</figcaption>
+                    </figure>
+
+                    <h2 id="prompt-techniques">Prompting techniques</h2>
+                    <table>
+                        <thead><tr><th>Technique</th><th>How</th><th>When it helps</th></tr></thead>
+                        <tbody>
+                            <tr><td><b>Zero-shot</b></td><td>Just ask, with clear instructions</td><td>Simple, common tasks</td></tr>
+                            <tr><td><b>Few-shot</b></td><td>Include 2–5 input → output examples</td><td>When you need a specific format, style or labelling scheme</td></tr>
+                            <tr><td><b>Chain-of-thought</b></td><td>Ask the model to reason step by step before giving the final answer</td><td>Maths, logic, multi-step problems (Wei et al., 2022). Reasoning models do this internally.</td></tr>
+                            <tr><td><b>Role / persona</b></td><td>"You are a senior data engineer…"</td><td>Sets vocabulary, depth and tone</td></tr>
+                            <tr><td><b>Delimiters</b></td><td>Wrap material in tags such as <code>&lt;document&gt;…&lt;/document&gt;</code> or triple quotes</td><td>Separates instructions from data; reduces confusion and some injection risk</td></tr>
+                            <tr><td><b>Ask for a format</b></td><td>"Answer as JSON with keys …", "Use a table"</td><td>When output is parsed by code or compared across runs</td></tr>
+                            <tr><td><b>Prompt chaining</b></td><td>Split a big task into steps, each its own call</td><td>Long or complex tasks; easier to debug each step</td></tr>
+                            <tr><td><b>Self-check</b></td><td>"Review your answer against the source and correct mistakes"</td><td>Reduces errors when accuracy matters</td></tr>
+                            <tr><td><b>Allow "I don't know"</b></td><td>"If the answer is not in the document, say so."</td><td>Reduces made-up answers</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="ai-box ai-tip">
+                        <span class="ai-box-title"><i class="bi bi-check2-circle"></i> Practical tips</span>
+                        <ul class="mb-0">
+                            <li>Say what you <b>want</b>, not only what to avoid.</li>
+                            <li>Explain <b>why</b> (the purpose and audience); models use the reason to fill in details sensibly.</li>
+                            <li>For long documents, put the document <b>first</b> and the question <b>last</b>.</li>
+                            <li>Test prompts on several real inputs, not just one, and keep the versions that work.</li>
+                        </ul>
+                    </div>
+
+                    <h2 id="hallucinations">Hallucinations &amp; grounding</h2>
+                    <p>A <b>hallucination</b> is output that sounds confident and fluent but is false or unsupported: an invented citation, a non-existent API function, a wrong date. It happens because the model is trained to produce <i>plausible</i> text, and a plausible-looking answer is not always a true one.</p>
+                    <table>
+                        <thead><tr><th>Cause</th><th>Mitigation</th></tr></thead>
+                        <tbody>
+                            <tr><td>The fact is not in the training data, or is after the training cutoff</td><td>Provide the source in the context (<a href="building_ai_system.html#rag">RAG</a>, file upload, web search tool)</td></tr>
+                            <tr><td>Rare facts (exact numbers, names, citations) are poorly memorised</td><td>Ask for quotes from the provided source; verify citations</td></tr>
+                            <tr><td>The prompt pressures the model to always answer</td><td>Explicitly allow "I don't know" or "not found in the document"</td></tr>
+                            <tr><td>Calculation or counting in text</td><td>Give the model a code or calculator <a href="#tool-calling">tool</a></td></tr>
+                            <tr><td>Long, cluttered context</td><td>Context engineering: retrieve less, but more relevant, text</td></tr>
+                            <tr><td>High temperature for factual tasks</td><td>Use a low temperature for extraction and Q&amp;A</td></tr>
+                        </tbody>
+                    </table>
+                    <p><b>Grounding</b> means tying the answer to specific, provided evidence, ideally with citations to the exact passage, so that a human can check it.</p>
+
+                    <h2 id="structured-output">Structured output</h2>
+                    <p>When code needs to use the answer, ask for a <b>structured format</b> such as JSON. Many APIs and local runtimes (for example Ollama's <code>format</code> parameter) can enforce a <b>JSON Schema</b>, so the output is guaranteed to parse.</p>
+                    <pre class="language-python"><code class="language-python"># Ask for structured output that matches a schema
+schema = {
+    "type": "object",
+    "properties": {
+        "satellite":   {"type": "string"},
+        "launch_year": {"type": "integer"},
+        "instruments": {"type": "array", "items": {"type": "string"}}
+    },
+    "required": ["satellite", "launch_year", "instruments"]
+}
+# Model reply (parsed with json.loads):
+# {"satellite": "Sentinel-3A", "launch_year": 2016, "instruments": ["OLCI", "SLSTR", "SRAL"]}</code></pre>
+                    <div class="ai-box ai-warning">
+                        <span class="ai-box-title"><i class="bi bi-exclamation-triangle"></i> Valid is not the same as correct</span>
+                        A schema guarantees the <i>shape</i> of the answer, not that the values are true. Still validate the values.
+                    </div>
+
+                    <h2 id="tool-calling">Tool (function) calling</h2>
+                    <p><b>Tool calling</b> lets an LLM use external functions: search the web, query a database, run code, call an API. The model does <b>not</b> run the tool itself. It outputs a structured request ("call <code>get_weather</code> with <code>city="Darmstadt"</code>"), the application runs it, and the result is sent back to the model.</p>
+                    <figure class="ai-figure">
+                        <svg viewBox="0 0 860 400" role="img" aria-labelledby="w4t">
+                            <title id="w4t">Sequence diagram of a tool call between user, application, LLM and tool</title>
+                            <defs><marker id="w4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365643"/></marker></defs>
+                            <g font-size="14" font-weight="700" text-anchor="middle">
+                                <rect x="40" y="15" width="120" height="36" rx="8" fill="#fff9df" stroke="#d0b654"/><text x="100" y="38">User</text>
+                                <rect x="260" y="15" width="140" height="36" rx="8" fill="#e9f1e9" stroke="#557a63"/><text x="330" y="38">Application</text>
+                                <rect x="500" y="15" width="120" height="36" rx="8" fill="#365643"/><text x="560" y="38" fill="#fff">LLM</text>
+                                <rect x="710" y="15" width="120" height="36" rx="8" fill="#dbe6f2" stroke="#5b84a8"/><text x="770" y="38">Tool / API</text>
+                            </g>
+                            <g stroke="#b9c8bb" stroke-dasharray="4 4"><line x1="100" y1="51" x2="100" y2="390"/><line x1="330" y1="51" x2="330" y2="390"/><line x1="560" y1="51" x2="560" y2="390"/><line x1="770" y1="51" x2="770" y2="390"/></g>
+                            <g stroke="#365643" stroke-width="2">
+                                <line x1="100" y1="85" x2="326" y2="85" marker-end="url(#w4a)"/>
+                                <line x1="330" y1="130" x2="556" y2="130" marker-end="url(#w4a)"/>
+                                <line x1="560" y1="180" x2="334" y2="180" marker-end="url(#w4a)"/>
+                                <line x1="330" y1="225" x2="766" y2="225" marker-end="url(#w4a)"/>
+                                <line x1="770" y1="260" x2="334" y2="260" marker-end="url(#w4a)"/>
+                                <line x1="330" y1="300" x2="556" y2="300" marker-end="url(#w4a)"/>
+                                <line x1="560" y1="340" x2="334" y2="340" marker-end="url(#w4a)"/>
+                                <line x1="330" y1="375" x2="104" y2="375" marker-end="url(#w4a)"/>
+                            </g>
+                            <g font-size="12" fill="#26352f" text-anchor="middle">
+                                <text x="215" y="78">1. "Weather in Darmstadt?"</text>
+                                <text x="445" y="115">2. messages + tool definitions</text><text x="445" y="127" fill="#637168" font-size="11">(name, description, JSON schema)</text>
+                                <text x="445" y="165">3. tool_call: get_weather</text><text x="445" y="177" fill="#637168" font-size="11">{"city": "Darmstadt"}</text>
+                                <text x="550" y="218">4. app runs the function (checks permissions)</text>
+                                <text x="550" y="253">5. {"temp_c": 7, "sky": "cloudy"}</text>
+                                <text x="445" y="293">6. tool result added to messages</text>
+                                <text x="445" y="333">7. "It is 7 °C and cloudy."</text>
+                                <text x="215" y="368">8. final answer</text>
+                            </g>
+                        </svg>
+                        <figcaption>Figure 4. The model chooses the tool and its arguments; the application executes it.</figcaption>
+                    </figure>
+                    <p>Each tool is described to the model with a <b>name</b>, a plain-language <b>description</b> of when to use it, and a <b>JSON Schema</b> for its arguments. Clear descriptions matter as much as a clear prompt. Tool calling is the building block of <a href="building_ai_system.html#agents">AI agents</a> and of the <a href="building_ai_system.html#mcp">Model Context Protocol</a>.</p>
+
+                    <h2 id="settings">Choosing settings</h2>
+                    <table>
+                        <thead><tr><th>Task</th><th>Temperature</th><th>Other tips</th></tr></thead>
+                        <tbody>
+                            <tr><td>Data extraction, classification, Q&amp;A over documents</td><td>0 – 0.2</td><td>Structured output; allow "not found"</td></tr>
+                            <tr><td>Code generation</td><td>0 – 0.3</td><td>Run tests on the result</td></tr>
+                            <tr><td>Summaries, explanations, emails</td><td>0.3 – 0.7</td><td>Specify audience and length</td></tr>
+                            <tr><td>Brainstorming, creative writing</td><td>0.7 – 1.0+</td><td>Ask for several options</td></tr>
+                        </tbody>
+                    </table>
+                    <p>These are common starting points, not rules; defaults and sensible ranges differ between providers, and some reasoning models fix the temperature. Change temperature <i>or</i> top-p, usually not both. See <a href="llm.html#sampling">Temperature, top-k, top-p</a> for what these settings do.</p>
+
+                    <h3>Key terms</h3>
+                    <ul class="ai-terms">
+                        <li><b>Context window</b>Maximum tokens (input + output) per request.</li>
+                        <li><b>System prompt</b>Developer instructions that frame every conversation.</li>
+                        <li><b>Few-shot</b>Giving examples of the desired input → output inside the prompt.</li>
+                        <li><b>Prompt caching</b>Re-using an unchanged prompt prefix to cut cost and latency.</li>
+                        <li><b>Hallucination</b>Fluent output that is false or unsupported.</li>
+                        <li><b>Grounding</b>Basing the answer on provided, citable evidence.</li>
+                        <li><b>JSON Schema</b>A standard way to describe the required structure of JSON data.</li>
+                        <li><b>Tool calling</b>The model requests that the app run a function with given arguments.</li>
+                    </ul>
+
+                    <h2 id="misconceptions">Common misconceptions</h2>
+                    <table>
+                        <thead><tr><th>Misconception</th><th>Reality</th></tr></thead>
+                        <tbody>
+                            <tr><td>"The chatbot learns from my corrections."</td><td>Only within the current context. The weights do not change (although providers may use conversations for future training, depending on their terms and your settings).</td></tr>
+                            <tr><td>"A 1M-token window means I can paste everything."</td><td>You can, but quality, cost and speed usually improve if you include only what is relevant.</td></tr>
+                            <tr><td>"There are magic words that make prompts work."</td><td>Clarity, context and examples matter far more than special phrases.</td></tr>
+                            <tr><td>"If it cites a source, the source exists."</td><td>Citations can be hallucinated too. Check them.</td></tr>
+                        </tbody>
+                    </table>
+                    <p>Next: combine these pieces into complete applications in <a href="building_ai_system.html">Building AI systems</a>.</p>
+                </section>
+
+                <!-------Reference ------->
+                <section id="reference" class="reference-section">
+                    <h2>References</h2>
+                    <div class="reference-block">
+                        <h4>Papers</h4>
+                        <ul>
+                            <li>N. F. Liu et al. (2023). <a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener noreferrer">Lost in the Middle: How Language Models Use Long Contexts</a>. TACL 2024.</li>
+                            <li>J. Wei et al. (2022). <a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener noreferrer">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a>.</li>
+                            <li>T. Kojima et al. (2022). <a href="https://arxiv.org/abs/2205.11916" target="_blank" rel="noopener noreferrer">Large Language Models are Zero-Shot Reasoners</a> ("Let's think step by step").</li>
+                            <li>L. Huang et al. (2023). <a href="https://arxiv.org/abs/2311.05232" target="_blank" rel="noopener noreferrer">A Survey on Hallucination in Large Language Models</a>.</li>
+                            <li>T. Schick et al. (2023). <a href="https://arxiv.org/abs/2302.04761" target="_blank" rel="noopener noreferrer">Toolformer: Language Models Can Teach Themselves to Use Tools</a>.</li>
+                        </ul>
+                    </div>
+                    <div class="reference-block">
+                        <h4>Guides</h4>
+                        <ul>
+                            <li><a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener noreferrer">Anthropic: Prompt engineering overview</a></li>
+                            <li><a href="https://platform.openai.com/docs/guides/prompt-engineering" target="_blank" rel="noopener noreferrer">OpenAI: Prompt engineering guide</a></li>
+                            <li><a href="https://www.promptingguide.ai/" target="_blank" rel="noopener noreferrer">Prompt Engineering Guide</a> (DAIR.AI)</li>
+                            <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic: Effective context engineering for AI agents</a></li>
+                            <li><a href="https://json-schema.org/learn/getting-started-step-by-step" target="_blank" rel="noopener noreferrer">JSON Schema: Getting started</a></li>
+                            <li><a href="https://github.com/ollama/ollama/blob/main/docs/api.md" target="_blank" rel="noopener noreferrer">Ollama API</a> (structured outputs and tool calling with local models)</li>
+                        </ul>
+                    </div>
+                    <div class="reference-block">
+                        <h4>Books</h4>
+                        <ul>
+                            <li><strong>AI Engineering: Building Applications with Foundation Models</strong> — Chip Huyen (O'Reilly, 2025)</li>
+                            <li><strong>Prompt Engineering for LLMs</strong> — John Berryman, Albert Ziegler (O'Reilly, 2024)</li>
+                            <li><strong>Hands-On Large Language Models</strong> — Jay Alammar, Maarten Grootendorst (O'Reilly, 2024)</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <hr>
+
+                <div style="background-color: #f0f0f0; padding: 15px; border-radius: 5px;">
+                    <h3>Some other interesting things to know:</h3>
+                    <ul style="list-style-type: disc; margin-left: 30px;">
+                        <li>Visit my pages on <a href="machine-learning.html">Machine learning &amp; Deep learning</a></li>
+                        <li>Visit my website on <a href="Data-engineering.html">Data engineering</a></li>
+                        <li>Visit my website on <a href="sql-project.html">Data, Big Data, Data-modeling, Datawarehouse, SQL, cloud-compute.</a></li>
+                    </ul>
+                </div>
+                <p></p>
+
+                <div class="navigation">
+                    <a href="llm.html" class="clickable-box">
+                        <span class="arrow-left">3. How LLMs work</span>
+                    </a>
+                    <a href="building_ai_system.html" class="clickable-box">
+                        <span class="arrow-right">5. Building AI systems</span>
+                    </a>
+                </div>
+            </div>
+        </section><!-- End Portfolio Details Section -->
+    </main><!-- End #main -->
+
+    <!-- ======= Footer ======= -->
+    <footer id="footer">
+        <div class="container">
+            <div class="copyright">
+                &copy; Copyright <strong><span>Arun</span></strong>
+            </div>
+        </div>
+    </footer><!-- End Footer -->
+
+    <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+    <!-- Vendor JS Files -->
+    <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+    <script src="assets/vendor/aos/aos.js"></script>
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+    <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+    <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="assets/vendor/typed.js/typed.umd.js"></script>
+    <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+    <script src="assets/vendor/php-email-form/validate.js"></script>
+
+    <!-- Template Main JS File -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/home-refresh.js"></script>
+
+</body>
+
+</html>

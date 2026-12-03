@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="Open Sans, Arial, sans-serif" role="img"><title>AI contains machine learning, which contains deep learning, which contains generative AI</title>
+  <rect width="800" height="400" fill="#fbfcf9"/>
+  <ellipse cx="400" cy="205" rx="380" ry="185" fill="#fff9df" stroke="#c7a942" stroke-width="3"/>
+  <ellipse cx="430" cy="225" rx="290" ry="145" fill="#e9f1e9" stroke="#8fb09a" stroke-width="3"/>
+  <ellipse cx="460" cy="245" rx="200" ry="105" fill="#8fb09a" stroke="#557a63" stroke-width="3"/>
+  <ellipse cx="490" cy="265" rx="115" ry="62" fill="#365643"/>
+  <g text-anchor="middle">
+   <text x="400" y="55" font-size="24" font-weight="700" fill="#8a7424">Artificial Intelligence</text>
+   <text x="400" y="78" font-size="14" fill="#8a7424">machines performing tasks that need human intelligence</text>
+   <text x="255" y="122" font-size="21" font-weight="700" fill="#365643">Machine Learning</text>
+   <text x="255" y="142" font-size="13" fill="#365643">learns patterns from data</text>
+   <text x="410" y="185" font-size="19" font-weight="700" fill="#fff">Deep Learning</text>
+   <text x="410" y="204" font-size="13" fill="#fff">many-layered neural networks</text>
+   <text x="490" y="262" font-size="18" font-weight="700" fill="#fff">Generative AI</text>
+   <text x="490" y="284" font-size="13" fill="#e9f1e9">LLMs, image models</text>
+  </g></svg>

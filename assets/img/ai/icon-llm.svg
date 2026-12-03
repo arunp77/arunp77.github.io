@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" font-family="Open Sans, Arial, sans-serif" role="img"><title>How LLMs work</title>
+  <rect width="128" height="128" rx="24" fill="#e9f1e9"/>
+  <g fill="#365643"><rect x="18" y="26" width="26" height="16" rx="4"/><rect x="50" y="26" width="34" height="16" rx="4" fill="#c7a942"/><rect x="90" y="26" width="20" height="16" rx="4" fill="#5b84a8"/></g>
+  <rect x="30" y="52" width="68" height="40" rx="8" fill="#365643"/>
+  <g stroke="#e9f1e9" stroke-width="3"><line x1="40" y1="64" x2="88" y2="64"/><line x1="40" y1="72" x2="80" y2="72"/><line x1="40" y1="80" x2="84" y2="80"/></g>
+  <rect x="44" y="100" width="40" height="16" rx="4" fill="#fff" stroke="#365643" stroke-width="3" stroke-dasharray="5 3"/></svg>

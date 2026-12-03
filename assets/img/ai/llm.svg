@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="Open Sans, Arial, sans-serif" role="img"><title>Text is split into tokens, processed by a transformer, which predicts the next token</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365643"/></marker></defs>
+  <rect width="800" height="400" fill="#fbfcf9"/>
+  <text x="400" y="45" text-anchor="middle" font-size="22" font-weight="700" fill="#26352f">How a Large Language Model works</text>
+  <rect x="30" y="160" width="150" height="70" rx="10" fill="#fff9df" stroke="#c7a942" stroke-width="2"/>
+  <text x="105" y="190" text-anchor="middle" font-size="15" fill="#26352f">"The sky</text><text x="105" y="210" text-anchor="middle" font-size="15" fill="#26352f">is"</text>
+  <g font-family="Courier New, monospace" font-size="14" text-anchor="middle">
+   <rect x="225" y="150" width="56" height="34" rx="5" fill="#dcebdc"/><text x="253" y="172">The</text>
+   <rect x="225" y="190" width="56" height="34" rx="5" fill="#f4e7ad"/><text x="253" y="212">␣sky</text>
+   <rect x="225" y="230" width="56" height="34" rx="5" fill="#dbe6f2"/><text x="253" y="252">␣is</text></g>
+  <text x="253" y="290" text-anchor="middle" font-size="13" fill="#637168">tokens</text>
+  <rect x="330" y="110" width="200" height="200" rx="14" fill="#365643"/>
+  <text x="430" y="145" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">Transformer</text>
+  <g fill="#557a63"><rect x="350" y="165" width="160" height="26" rx="5"/><rect x="350" y="200" width="160" height="26" rx="5"/><rect x="350" y="235" width="160" height="26" rx="5"/></g>
+  <g font-size="12" fill="#fff" text-anchor="middle"><text x="430" y="183">attention + feed-forward</text><text x="430" y="218">attention + feed-forward</text><text x="430" y="253">⋮  × N layers</text></g>
+  <text x="430" y="292" text-anchor="middle" font-size="12" fill="#dce3dc">billions of learned weights</text>
+  <g font-size="15" fill="#26352f">
+   <text x="600" y="150">blue</text><rect x="660" y="137" width="110" height="16" fill="#557a63"/>
+   <text x="600" y="185">clear</text><rect x="660" y="172" width="55" height="16" fill="#8fb09a"/>
+   <text x="600" y="220">dark</text><rect x="660" y="207" width="30" height="16" fill="#8fb09a"/>
+   <text x="600" y="255">…</text></g>
+  <text x="685" y="290" text-anchor="middle" font-size="13" fill="#637168">next-token probabilities</text>
+  <g stroke="#365643" stroke-width="2.5"><line x1="180" y1="195" x2="220" y2="195" marker-end="url(#a)"/><line x1="285" y1="207" x2="326" y2="207" marker-end="url(#a)"/><line x1="530" y1="207" x2="590" y2="207" marker-end="url(#a)"/></g>
+  <path d="M685 310 C 685 370, 105 370, 105 234" fill="none" stroke="#c7a942" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#a)"/>
+  <text x="400" y="385" text-anchor="middle" font-size="13" fill="#8a7424">append the chosen token and repeat</text></svg>

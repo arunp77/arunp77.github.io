@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="Open Sans, Arial, sans-serif" role="img"><title>A context window filled with system prompt, documents, history and the user's question</title>
+  <rect width="800" height="400" fill="#fbfcf9"/>
+  <text x="400" y="45" text-anchor="middle" font-size="22" font-weight="700" fill="#26352f">The context window</text>
+  <rect x="60" y="80" width="680" height="250" rx="16" fill="#fff" stroke="#365643" stroke-width="3"/>
+  <g font-size="15">
+   <rect x="85" y="100" width="630" height="38" rx="8" fill="#365643"/><text x="100" y="125" fill="#fff">System prompt: role, rules, tone</text>
+   <rect x="85" y="146" width="630" height="38" rx="8" fill="#557a63"/><text x="100" y="171" fill="#fff">Tools the model may call</text>
+   <rect x="85" y="192" width="630" height="38" rx="8" fill="#c7a942"/><text x="100" y="217" fill="#fff">Retrieved documents &amp; files</text>
+   <rect x="85" y="238" width="630" height="38" rx="8" fill="#8fb09a"/><text x="100" y="263" fill="#fff">Conversation history</text>
+   <rect x="85" y="284" width="420" height="34" rx="8" fill="#5b84a8"/><text x="100" y="307" fill="#fff">Your question</text>
+   <rect x="515" y="284" width="200" height="34" rx="8" fill="#f4f5f2" stroke="#b9c8bb" stroke-dasharray="6 4"/><text x="615" y="307" text-anchor="middle" fill="#26352f">room for the answer</text>
+  </g>
+  <text x="400" y="365" text-anchor="middle" font-size="14" fill="#637168">Everything the model uses must fit here, measured in tokens</text></svg>
