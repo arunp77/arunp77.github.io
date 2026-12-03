@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img"><title>RAG in depth</title>
+  <rect width="128" height="128" rx="24" fill="#e9f1e9"/>
+  <rect x="14" y="18" width="40" height="52" rx="5" fill="#fff9df" stroke="#c7a942" stroke-width="3"/>
+  <g stroke="#c7a942" stroke-width="3"><line x1="22" y1="32" x2="46" y2="32"/><line x1="22" y1="42" x2="46" y2="42"/><line x1="22" y1="52" x2="40" y2="52"/></g>
+  <circle cx="44" cy="60" r="14" fill="none" stroke="#365643" stroke-width="5"/><line x1="54" y1="70" x2="66" y2="82" stroke="#365643" stroke-width="6" stroke-linecap="round"/>
+  <rect x="70" y="58" width="44" height="54" rx="10" fill="#365643"/>
+  <path d="M80 78 h24 M80 88 h24 M80 98 h16" stroke="#fff" stroke-width="3"/>
+  <path d="M60 30 Q 92 24 92 54" fill="none" stroke="#5b84a8" stroke-width="3" stroke-dasharray="4 3"/></svg>

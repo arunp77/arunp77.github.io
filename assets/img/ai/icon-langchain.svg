@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img"><title>LangChain and LangGraph</title>
+  <rect width="128" height="128" rx="24" fill="#e9f1e9"/>
+  <g stroke="#365643" stroke-width="4" fill="none"><line x1="34" y1="34" x2="94" y2="34"/><line x1="94" y1="34" x2="94" y2="94"/><line x1="34" y1="34" x2="34" y2="94"/><path d="M34 94 Q 64 112 94 94"/><line x1="34" y1="34" x2="94" y2="94" stroke-dasharray="5 4"/></g>
+  <circle cx="34" cy="34" r="14" fill="#fff9df" stroke="#c7a942" stroke-width="3"/>
+  <circle cx="94" cy="34" r="14" fill="#365643"/>
+  <circle cx="34" cy="94" r="14" fill="#dbe6f2" stroke="#5b84a8" stroke-width="3"/>
+  <circle cx="94" cy="94" r="14" fill="#557a63"/></svg>

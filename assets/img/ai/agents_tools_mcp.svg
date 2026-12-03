@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="Open Sans, Arial, sans-serif" role="img"><title>Agent loop connected to MCP servers</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365643"/></marker></defs>
+  <rect width="800" height="400" fill="#fbfcf9"/>
+  <rect x="20" y="40" width="400" height="320" rx="16" fill="#e9f1e9" stroke="#557a63" stroke-width="2"/>
+  <text x="220" y="68" text-anchor="middle" font-size="15" font-weight="700" fill="#26352f">Agent (MCP host)</text>
+  <circle cx="220" cy="200" r="95" fill="none" stroke="#b9c8bb" stroke-width="2" stroke-dasharray="6 5"/>
+  <g font-size="13" text-anchor="middle">
+   <rect x="160" y="88" width="120" height="40" rx="8" fill="#365643"/><text x="220" y="113" fill="#fff">Think (LLM)</text>
+   <rect x="275" y="180" width="110" height="40" rx="8" fill="#557a63"/><text x="330" y="205" fill="#fff">Act: tool call</text>
+   <rect x="165" y="272" width="110" height="40" rx="8" fill="#dbe6f2" stroke="#5b84a8"/><text x="220" y="297">Observe</text>
+   <rect x="45" y="180" width="110" height="40" rx="8" fill="#fff9df" stroke="#c7a942"/><text x="100" y="205">Memory</text>
+   <rect x="440" y="170" width="90" height="60" rx="10" fill="#365643"/><text x="485" y="196" fill="#fff" font-weight="700">MCP</text><text x="485" y="214" fill="#dce3dc" font-size="11">JSON-RPC</text>
+   <rect x="580" y="40" width="200" height="56" rx="10" fill="#fff9df" stroke="#c7a942" stroke-width="2"/><text x="680" y="64">Docs server</text><text x="680" y="82" font-size="11" fill="#637168">search_docs, get_page</text>
+   <rect x="580" y="125" width="200" height="56" rx="10" fill="#dbe6f2" stroke="#5b84a8" stroke-width="2"/><text x="680" y="149">Database server</text><text x="680" y="167" font-size="11" fill="#637168">run_query (read-only)</text>
+   <rect x="580" y="210" width="200" height="56" rx="10" fill="#dcebdc" stroke="#557a63" stroke-width="2"/><text x="680" y="234">GitHub server</text><text x="680" y="252" font-size="11" fill="#637168">issues, pull requests</text>
+   <rect x="580" y="295" width="200" height="56" rx="10" fill="#f3dcd8" stroke="#a0493e" stroke-width="2"/><text x="680" y="319">Web server</text><text x="680" y="337" font-size="11" fill="#637168">fetch, search</text>
+  </g>
+  <g stroke="#365643" stroke-width="2.5" fill="none">
+   <path d="M280 115 Q 325 130 330 176" marker-end="url(#a)"/><path d="M330 220 Q 320 270 278 290" marker-end="url(#a)"/><path d="M165 290 Q 115 270 105 222" marker-end="url(#a)"/><path d="M105 178 Q 115 125 158 112" marker-end="url(#a)"/>
+   <line x1="385" y1="200" x2="436" y2="200" marker-end="url(#a)"/>
+   <line x1="530" y1="190" x2="576" y2="70"/><line x1="530" y1="195" x2="576" y2="153"/><line x1="530" y1="205" x2="576" y2="238"/><line x1="530" y1="210" x2="576" y2="323"/>
+  </g>
+</svg>

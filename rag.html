@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("consent", "default", {
+    "analytics_storage": localStorage.getItem("cookie_consent") === "granted" ? "granted" : "denied"
+  });
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XMGK93QBQ0"></script>
+<script>
+  gtag("js", new Date());
+  gtag("config", "G-XMGK93QBQ0");
+</script>
+<script src="assets/js/cookie-consent.js" defer></script>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <title>Retrieval-Augmented Generation (RAG) in depth</title>
+    <meta content="RAG explained step by step: parsing, chunking, embeddings, vector stores, hybrid search, reranking, query rewriting, agentic RAG, GraphRAG and evaluation." name="description">
+    <meta content="RAG, retrieval-augmented generation, embeddings, vector database, hybrid search, reranking, GraphRAG, LLM" name="keywords">
+
+    <!-- Favicons -->
+    <link href="assets/img/Favicon-1.png" rel="icon">
+    <link href="assets/img/Favicon-1.png" rel="apple-touch-icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+    <!-- Vendor CSS Files -->
+    <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+    <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <!-- Creating a python code section-->
+    <link rel="stylesheet" href="assets/css/prism.css">
+    <script src="assets/js/prism.js"></script>
+
+    <!-- Template Main CSS File -->
+    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="assets/css/content-refresh.css" rel="stylesheet">
+    <link href="assets/css/ai-pages.css" rel="stylesheet">
+
+    <!-- To set the icon, visit https://fontawesome.com/account-->
+    <script src="https://kit.fontawesome.com/5d25c1efd3.js" crossorigin="anonymous"></script>
+    <!-- end of icon-->
+
+    <script type="text/javascript" async
+        src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+    </script>
+
+    <!-- =======================================================
+    * Template Name: iPortfolio
+    * Updated: Sep 18 2023 with Bootstrap v5.3.2
+    * Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
+    * Author: BootstrapMade.com
+    * License: https://bootstrapmade.com/license/
+    ======================================================== -->
+    <script data-goatcounter="https://arunp77.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+    <!-- ======= Mobile nav toggle button ======= -->
+    <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
+
+    <!-- ======= Header ======= -->
+    <header id="header">
+        <div class="d-flex flex-column">
+            <div class="profile">
+                <img src="assets/img/myphoto.jpeg" alt="" class="img-fluid rounded-circle">
+                <h1 class="text-light"><a href="index.html">Arun</a></h1>
+                <div class="social-links mt-3 text-center">
+                    <a href="https://www.linkedin.com/in/arunp77/" target="_blank" rel="noopener noreferrer" class="linkedin"><i class="bx bxl-linkedin"></i></a>
+                    <a href="https://github.com/arunp77" target="_blank" rel="noopener noreferrer" class="github"><i class="bx bxl-github"></i></a>
+                    <a href="https://twitter.com/arunp77_" target="_blank" rel="noopener noreferrer" class="twitter"><i class="bx bxl-twitter"></i></a>
+                    <a href="https://www.instagram.com/arunp77/" target="_blank" rel="noopener noreferrer" class="instagram"><i class="bx bxl-instagram"></i></a>
+                    <a href="https://arunp77.medium.com/" target="_blank" rel="noopener noreferrer" class="medium"><i class="bx bxl-medium"></i></a>
+                </div>
+            </div>
+            <nav id="navbar" class="nav-menu navbar">
+                <ul>
+                    <li><a href="index.html#hero" class="nav-link scrollto"><i class="bx bx-home"></i> <span>Home</span></a></li>
+                    <li><a href="index.html#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
+                    <li><a href="index.html#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>Resume</span></a></li>
+                    <li><a href="index.html#portfolio" class="nav-link scrollto active"><i class="bx bx-book-content"></i> <span>Portfolio</span></a></li>
+                    <li><a href="index.html#skills-and-tools" class="nav-link scrollto"><i class="bx bx-wrench"></i> <span>Skills and Tools</span></a></li>
+                    <li><a href="index.html#language" class="nav-link scrollto"><i class="bi bi-menu-up"></i> <span>Languages</span></a></li>
+                    <li><a href="index.html#awards" class="nav-link scrollto"><i class="bi bi-award-fill"></i> <span>Awards</span></a></li>
+                    <li><a href="index.html#professionalcourses" class="nav-link scrollto"><i class="bx bx-book-alt"></i> <span>Professional Certification</span></a></li>
+                    <li><a href="index.html#publications" class="nav-link scrollto"><i class="bx bx-news"></i> <span>Publications</span></a></li>
+                    <li><a href="index.html#extra-curricular" class="nav-link scrollto"><i class="bx bx-rocket"></i> <span>Extra-Curricular Activities</span></a></li>
+                </ul>
+            </nav><!-- .nav-menu -->
+        </div>
+    </header><!-- End Header -->
+
+    <main id="main">
+
+        <!-- ======= Breadcrumbs ======= -->
+        <section id="breadcrumbs" class="breadcrumbs">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h2>RAG in depth</h2>
+                    <ol>
+                        <li><a href="ai.html" class="clickable-box">AI content</a></li>
+                        <li><a href="index.html#portfolio" class="clickable-box">Portfolio section</a></li>
+                    </ol>
+                </div>
+            </div>
+        </section><!-- End Breadcrumbs -->
+
+        <!------  right dropdown menu ------->
+        <div class="right-side-list">
+            <div class="dropdown">
+                <button class="dropbtn" type="button" aria-expanded="false"><strong>Shortcuts</strong></button>
+                <div class="dropdown-content">
+                    <ul>
+                        <li><a href="ai.html"><i class="fas fa-brain"></i> AI content hub</a></li>
+                        <li><a href="foundation_ai.html"><i class="fas fa-seedling"></i> Foundations of AI</a></li>
+                        <li><a href="nlp.html"><i class="fas fa-language"></i> NLP</a></li>
+                        <li><a href="llm.html"><i class="fas fa-robot"></i> How LLMs work</a></li>
+                        <li><a href="working_with_llm.html"><i class="fas fa-comments"></i> Working with LLMs</a></li>
+                        <li><a href="building_ai_system.html"><i class="fas fa-cubes"></i> Building AI systems</a></li>
+                        <li><a href="rag.html"><i class="fas fa-database"></i> RAG in depth</a></li>
+                        <li><a href="langchain_langgraph.html"><i class="fas fa-link"></i> LangChain &amp; LangGraph</a></li>
+                        <li><a href="agents_tools_mcp.html"><i class="fas fa-tools"></i> Agents, tools &amp; MCP</a></li>
+                        <li><a href="practical_ai.html"><i class="fas fa-shield-alt"></i> Practical &amp; responsible AI</a></li>
+                        <li><a href="machine-learning.html"><i class="fas fa-project-diagram"></i> ML &amp; Deep learning</a></li>
+                        <li><a href="deep-learning.html"><i class="fas fa-network-wired"></i> Deep learning</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======= Portfolio Details Section ======= -->
+        <section id="portfolio-details" class="portfolio-details ai-page">
+            <div class="container">
+                <div class="row gy-4">
+                    <h1>Retrieval-Augmented Generation (RAG) in depth</h1>
+                    <div class="col-lg-8">
+                        <figure>
+                            <img src="assets/img/ai/rag.svg" alt="The RAG pipeline: documents are parsed, chunked, embedded and indexed; each question is rewritten, searched, reranked and answered with citations" style="max-width: 100%; height: auto;">
+                            <figcaption style="text-align: center;">A production RAG pipeline: an offline indexing path and an online question path</figcaption>
+                        </figure>
+                        <ul class="ai-path">
+                            <li><a href="foundation_ai.html">1. Foundations of AI</a></li>
+                            <li><a href="nlp.html">2. NLP</a></li>
+                            <li><a href="llm.html">3. How LLMs work</a></li>
+                            <li><a href="working_with_llm.html">4. Working with LLMs</a></li>
+                            <li><a href="building_ai_system.html">5. Building AI systems</a></li>
+                            <li><span class="current">5a. RAG in depth</span></li>
+                            <li><a href="langchain_langgraph.html">5b. LangChain &amp; LangGraph</a></li>
+                            <li><a href="agents_tools_mcp.html">5c. Agents, tools &amp; MCP</a></li>
+                            <li><a href="practical_ai.html">6. Practical &amp; responsible AI</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-4 grey-box">
+                        <h3>Content</h3>
+                        <ol class="content-list">
+                            <li><a href="#why-rag">Why LLMs need retrieval</a></li>
+                            <li><a href="#pipeline">The pipeline at a glance</a></li>
+                            <li><a href="#ingest">Step 1: Ingest &amp; parse</a></li>
+                            <li><a href="#chunk">Step 2: Chunking</a></li>
+                            <li><a href="#embed">Step 3: Embeddings</a></li>
+                            <li><a href="#index">Step 4: Vector stores &amp; indexes</a></li>
+                            <li><a href="#retrieve">Step 5: Retrieval &amp; hybrid search</a></li>
+                            <li><a href="#rerank">Step 6: Reranking</a></li>
+                            <li><a href="#generate">Step 7: Prompt &amp; generation</a></li>
+                            <li><a href="#query-transform">Query transformations</a></li>
+                            <li><a href="#advanced">Advanced RAG patterns</a></li>
+                            <li><a href="#rag-vs-long">RAG vs long context vs fine-tuning</a></li>
+                            <li><a href="#eval">Evaluating RAG</a></li>
+                            <li><a href="#failures">Failure modes &amp; fixes</a></li>
+                            <li><a href="#minimal">A minimal RAG in code</a></li>
+                            <li><a href="#misconceptions">Common misconceptions</a></li>
+                            <li><a href="#reference">References</a></li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!---------sections start here ------------>
+                <hr>
+                <section>
+
+                    <div class="ai-box ai-oneline">
+                        <span class="ai-box-title"><i class="bi bi-lightbulb"></i> In one line</span>
+                        RAG = <b>search first, then answer</b>: find the passages in your own documents that are relevant to the question, put them in the prompt, and ask the LLM to answer <i>only</i> from them, with citations.
+                    </div>
+                    <p>This page goes deeper than the overview in <a href="building_ai_system.html#rag">Building AI systems</a>. It follows a question through every stage of a real RAG system, explains the design choices at each stage, and shows how to measure and fix quality problems.</p>
+
+                    <h2 id="why-rag">Why LLMs need retrieval</h2>
+                    <p>An LLM only knows what was in its training data, compressed into its weights. That creates four practical problems:</p>
+                    <table>
+                        <thead><tr><th>Problem</th><th>Example</th><th>How RAG helps</th></tr></thead>
+                        <tbody>
+                            <tr><td><b>Knowledge cutoff</b></td><td>The model does not know last month's release notes</td><td>Documents are read at question time, so they can be updated daily</td></tr>
+                            <tr><td><b>Private data</b></td><td>Internal requirements, contracts, lab notebooks were never in the training set</td><td>Your own documents become the source of answers</td></tr>
+                            <tr><td><b>Hallucination</b></td><td>The model invents a plausible but wrong parameter value</td><td>The answer is grounded in retrieved text and can be checked</td></tr>
+                            <tr><td><b>No provenance</b></td><td>"Where does this number come from?"</td><td>Each claim can cite a document, page or section</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="ai-box ai-analogy">
+                        <span class="ai-box-title"><i class="bi bi-book"></i> Analogy</span>
+                        A plain LLM is a student answering a closed-book exam from memory. A RAG system is the same student in an open-book exam, with a librarian (the retriever) who brings the right pages to the desk before each question. The quality of the answer now depends heavily on the librarian.
+                    </div>
+
+                    <h2 id="pipeline">The pipeline at a glance</h2>
+                    <p>Every RAG system has two paths, shown in the figure at the top of this page:</p>
+                    <ul>
+                        <li><b>Indexing (offline):</b> load documents → parse to clean text → split into chunks → embed each chunk → store vectors, text and metadata in an index. Re-run when documents change.</li>
+                        <li><b>Querying (online):</b> receive a question → optionally rewrite it → retrieve candidate chunks → rerank → build a prompt → generate an answer with citations → (optionally) check the answer.</li>
+                    </ul>
+                    <p>The rest of the page walks through each step. In practice, most quality gains come from steps 1, 2, 5 and 6 (parsing, chunking, retrieval, reranking), not from the choice of LLM.</p>
+
+                    <h2 id="ingest">Step 1: Ingest &amp; parse</h2>
+                    <p>"Garbage in, garbage out" applies strongly. If a table is flattened into a jumble of numbers, no later step can recover it.</p>
+                    <table>
+                        <thead><tr><th>Source</th><th>Typical problems</th><th>Tools</th></tr></thead>
+                        <tbody>
+                            <tr><td>PDF (text)</td><td>Headers/footers repeated on every page, two-column layouts, hyphenation</td><td>PyMuPDF, pdfplumber, Docling, Unstructured</td></tr>
+                            <tr><td>PDF (scanned)</td><td>No text layer at all</td><td>OCR: Tesseract, docTR, vision LLMs</td></tr>
+                            <tr><td>Tables</td><td>Rows and columns lose their structure</td><td>Docling, Camelot; convert to Markdown tables</td></tr>
+                            <tr><td>HTML / wiki</td><td>Navigation menus, cookie banners, scripts</td><td>BeautifulSoup, trafilatura</td></tr>
+                            <tr><td>Office files</td><td>Styles carry meaning (headings)</td><td>python-docx, Unstructured, pandoc</td></tr>
+                            <tr><td>Code</td><td>Splitting in the middle of a function</td><td>Language-aware splitters (tree-sitter)</td></tr>
+                        </tbody>
+                    </table>
+                    <p>Keep <b>metadata</b> with every piece of text: source file, title, section heading, page number, date, version, access level. Metadata powers filters ("only documents from 2025"), citations ("page 12 of the ICD") and permission checks.</p>
+
+                    <h2 id="chunk">Step 2: Chunking</h2>
+                    <p>A <b>chunk</b> is the unit that is embedded, retrieved and pasted into the prompt. Chunks that are too small lose context ("it" refers to what?); chunks that are too large dilute the embedding and waste the context window.</p>
+                    <table>
+                        <thead><tr><th>Strategy</th><th>How it splits</th><th>Good for</th></tr></thead>
+                        <tbody>
+                            <tr><td><b>Fixed size</b></td><td>Every N tokens, with an overlap of M tokens</td><td>Quick baseline, uniform text</td></tr>
+                            <tr><td><b>Recursive</b></td><td>Try paragraphs, then sentences, then words, until under the size limit</td><td>Most prose; the default in LangChain</td></tr>
+                            <tr><td><b>Structural</b></td><td>By document structure: headings, sections, Markdown/HTML tags</td><td>Manuals, specifications, wikis</td></tr>
+                            <tr><td><b>Semantic</b></td><td>Start a new chunk where the embedding of consecutive sentences changes sharply</td><td>Long unstructured text</td></tr>
+                            <tr><td><b>Parent–child</b></td><td>Search over small chunks, but return the larger parent section to the LLM</td><td>Precise matching with enough context</td></tr>
+                            <tr><td><b>Contextual</b></td><td>Prepend a 1–2 sentence summary of the document and section to each chunk before embedding</td><td>Chunks that make no sense on their own</td></tr>
+                        </tbody>
+                    </table>
+                    <figure class="ai-figure">
+                        <svg viewBox="0 0 860 230" role="img" aria-labelledby="r1t">
+                            <title id="r1t">Parent-child chunking: small child chunks are searched, the parent section is returned</title>
+                            <defs><marker id="r1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365643"/></marker></defs>
+                            <rect x="20" y="30" width="360" height="170" rx="10" fill="#fff9df" stroke="#d0b654"/>
+                            <text x="200" y="55" text-anchor="middle" font-size="14" font-weight="700">Parent: section 4.2 "Thermal control"</text>
+                            <g font-size="12" text-anchor="middle">
+                                <rect x="40" y="75" width="100" height="40" rx="6" fill="#e9f1e9" stroke="#557a63"/><text x="90" y="100">child 1</text>
+                                <rect x="150" y="75" width="100" height="40" rx="6" fill="#365643"/><text x="200" y="100" fill="#fff">child 2 ✓ match</text>
+                                <rect x="260" y="75" width="100" height="40" rx="6" fill="#e9f1e9" stroke="#557a63"/><text x="310" y="100">child 3</text>
+                                <rect x="40" y="130" width="100" height="40" rx="6" fill="#e9f1e9" stroke="#557a63"/><text x="90" y="155">child 4</text>
+                                <rect x="150" y="130" width="100" height="40" rx="6" fill="#e9f1e9" stroke="#557a63"/><text x="200" y="155">child 5</text>
+                            </g>
+                            <line x1="380" y1="115" x2="500" y2="115" stroke="#365643" stroke-width="2" marker-end="url(#r1a)"/>
+                            <text x="440" y="105" text-anchor="middle" font-size="12" fill="#637168">return parent</text>
+                            <rect x="505" y="60" width="330" height="110" rx="10" fill="#dbe6f2" stroke="#5b84a8"/>
+                            <text x="670" y="98" text-anchor="middle" font-size="14" font-weight="700">LLM sees the whole section</text>
+                            <text x="670" y="122" text-anchor="middle" font-size="12" fill="#637168">precise search on small chunks,</text>
+                            <text x="670" y="140" text-anchor="middle" font-size="12" fill="#637168">enough context for the answer</text>
+                        </svg>
+                        <figcaption>Figure 1. Parent–child (also called "small-to-big") retrieval.</figcaption>
+                    </figure>
+                    <div class="ai-box ai-tip">
+                        <span class="ai-box-title"><i class="bi bi-sliders"></i> Starting values</span>
+                        A reasonable first setting is 300–800 tokens per chunk with 10–20% overlap, split on headings and paragraphs. Then tune using an evaluation set (see <a href="#eval">Evaluating RAG</a>), not by intuition.
+                    </div>
+
+                    <h2 id="embed">Step 3: Embeddings</h2>
+                    <p>An <b>embedding model</b> turns a piece of text into a vector (a list of a few hundred to a few thousand numbers) so that texts with similar meaning end up close together. See <a href="llm.html#embeddings">Embeddings: meaning as numbers</a> for the intuition. Closeness is usually measured with <b>cosine similarity</b>:</p>
+                    <p style="text-align:center;">\( \cos(\mathbf{q}, \mathbf{d}) = \dfrac{\mathbf{q} \cdot \mathbf{d}}{\lVert \mathbf{q} \rVert \, \lVert \mathbf{d} \rVert} \)</p>
+                    <p>where \(\mathbf{q}\) is the question's vector and \(\mathbf{d}\) a chunk's vector. A value near 1 means "very similar meaning".</p>
+                    <table>
+                        <thead><tr><th>Model (examples)</th><th>Runs</th><th>Notes</th></tr></thead>
+                        <tbody>
+                            <tr><td><b>nomic-embed-text</b>, <b>mxbai-embed-large</b></td><td>Locally, e.g. via Ollama</td><td>Free, private, good English baselines</td></tr>
+                            <tr><td><b>BGE-M3</b>, <b>multilingual-E5</b></td><td>Locally (sentence-transformers)</td><td>Multilingual; BGE-M3 also produces sparse vectors</td></tr>
+                            <tr><td><b>OpenAI text-embedding-3</b>, <b>Voyage</b>, <b>Cohere Embed</b></td><td>Hosted API</td><td>Strong quality, pay per token, data leaves your machine</td></tr>
+                        </tbody>
+                    </table>
+                    <ul>
+                        <li>Use the <b>same model</b> to embed documents and questions. Changing the model means re-embedding everything.</li>
+                        <li>Some models expect a prefix such as <code>search_query:</code> or <code>search_document:</code>; check the model card.</li>
+                        <li>Compare models on your own data. Public leaderboards such as MTEB are a starting point, not a verdict.</li>
+                    </ul>
+
+                    <h2 id="index">Step 4: Vector stores &amp; indexes</h2>
+                    <p>Comparing a question with every chunk (<b>exact</b> or "flat" search) is fine up to roughly a million vectors. Beyond that, <b>approximate nearest neighbour (ANN)</b> indexes trade a little accuracy for a large speed-up.</p>
+                    <table>
+                        <thead><tr><th>Index type</th><th>Idea</th><th>Trade-off</th></tr></thead>
+                        <tbody>
+                            <tr><td><b>Flat</b></td><td>Compare with every vector</td><td>Exact; slow at very large scale</td></tr>
+                            <tr><td><b>HNSW</b></td><td>Multi-layer graph; hop toward closer neighbours</td><td>Fast and accurate; uses more memory</td></tr>
+                            <tr><td><b>IVF</b></td><td>Cluster vectors; search only the nearest clusters</td><td>Less memory; needs training; tune the number of clusters probed</td></tr>
+                            <tr><td><b>PQ / quantisation</b></td><td>Compress vectors into short codes</td><td>Huge memory savings; some accuracy loss</td></tr>
+                        </tbody>
+                    </table>
+                    <table>
+                        <thead><tr><th>Store</th><th>Type</th><th>When to choose it</th></tr></thead>
+                        <tbody>
+                            <tr><td><b>FAISS</b></td><td>Library</td><td>In-process, fast, no server; you handle persistence and metadata</td></tr>
+                            <tr><td><b>Chroma</b></td><td>Embedded database</td><td>Prototypes and small projects; simple API</td></tr>
+                            <tr><td><b>pgvector</b></td><td>PostgreSQL extension</td><td>You already use Postgres; SQL filters and joins with your other data</td></tr>
+                            <tr><td><b>Qdrant</b>, <b>Weaviate</b>, <b>Milvus</b></td><td>Vector database servers</td><td>Large collections, filtering, hybrid search, multi-tenant production</td></tr>
+                            <tr><td><b>Elasticsearch / OpenSearch</b></td><td>Search engine</td><td>Strong keyword search plus vectors in one system</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h2 id="retrieve">Step 5: Retrieval &amp; hybrid search</h2>
+                    <p>The retriever returns the <b>top-k</b> chunks (often k = 20–50 before reranking, 3–8 after). Useful options:</p>
+                    <ul>
+                        <li><b>Metadata filters:</b> restrict by product, date, language, document type or the user's access rights <i>before</i> ranking.</li>
+                        <li><b>Similarity threshold:</b> drop chunks below a minimum score, so the model can say "not found" instead of answering from weak matches.</li>
+                        <li><b>MMR (maximal marginal relevance):</b> pick chunks that are relevant <i>and</i> different from each other, to avoid five near-duplicates.</li>
+                        <li><b>Hybrid search:</b> combine dense (vector) search with sparse keyword search (BM25). Vectors capture meaning ("cooling" ≈ "thermal control"); BM25 catches exact identifiers ("REQ-0421", "OLCI", error codes).</li>
+                    </ul>
+                    <p>The usual way to merge the two ranked lists is <b>Reciprocal Rank Fusion (RRF)</b>, which needs no score calibration:</p>
+                    <p style="text-align:center;">\( \text{RRF}(d) = \sum_{r \in \{\text{dense},\,\text{BM25}\}} \dfrac{1}{k + \text{rank}_r(d)}, \qquad k \approx 60 \)</p>
+                    <p>A chunk ranked high in either list gets a good fused score; a chunk ranked high in both gets the best.</p>
+
+                    <h2 id="rerank">Step 6: Reranking</h2>
+                    <p>Embedding models are <b>bi-encoders</b>: question and chunk are encoded separately, which is fast but coarse. A <b>reranker</b> is a <b>cross-encoder</b>: it reads the question and a chunk together and outputs one relevance score. It is too slow to run on the whole collection, but ideal for re-scoring the top 20–50 candidates.</p>
+                    <figure class="ai-figure">
+                        <svg viewBox="0 0 860 250" role="img" aria-labelledby="r2t">
+                            <title id="r2t">Bi-encoder versus cross-encoder</title>
+                            <defs><marker id="r2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365643"/></marker></defs>
+                            <text x="200" y="28" text-anchor="middle" font-size="15" font-weight="700">Bi-encoder (embedding search)</text>
+                            <text x="640" y="28" text-anchor="middle" font-size="15" font-weight="700">Cross-encoder (reranker)</text>
+                            <g font-size="12" text-anchor="middle">
+                                <rect x="40" y="45" width="130" height="36" rx="6" fill="#fff9df" stroke="#d0b654"/><text x="105" y="68">Question</text>
+                                <rect x="230" y="45" width="130" height="36" rx="6" fill="#fff9df" stroke="#d0b654"/><text x="295" y="68">Chunk</text>
+                                <rect x="40" y="110" width="130" height="36" rx="6" fill="#557a63"/><text x="105" y="133" fill="#fff">Encoder</text>
+                                <rect x="230" y="110" width="130" height="36" rx="6" fill="#557a63"/><text x="295" y="133" fill="#fff">Encoder</text>
+                                <rect x="130" y="180" width="140" height="40" rx="6" fill="#e9f1e9" stroke="#557a63"/><text x="200" y="198">cosine(vector, vector)</text><text x="200" y="213" fill="#637168" font-size="11">fast, pre-computable</text>
+                                <rect x="510" y="45" width="260" height="36" rx="6" fill="#fff9df" stroke="#d0b654"/><text x="640" y="68">[Question] + [Chunk] together</text>
+                                <rect x="560" y="110" width="160" height="36" rx="6" fill="#365643"/><text x="640" y="133" fill="#fff">Transformer</text>
+                                <rect x="560" y="180" width="160" height="40" rx="6" fill="#dbe6f2" stroke="#5b84a8"/><text x="640" y="198">relevance score</text><text x="640" y="213" fill="#637168" font-size="11">accurate, slow</text>
+                            </g>
+                            <g stroke="#365643" stroke-width="2"><line x1="105" y1="81" x2="105" y2="108" marker-end="url(#r2a)"/><line x1="295" y1="81" x2="295" y2="108" marker-end="url(#r2a)"/>
+                                <line x1="105" y1="146" x2="170" y2="178" marker-end="url(#r2a)"/><line x1="295" y1="146" x2="230" y2="178" marker-end="url(#r2a)"/>
+                                <line x1="640" y1="81" x2="640" y2="108" marker-end="url(#r2a)"/><line x1="640" y1="146" x2="640" y2="178" marker-end="url(#r2a)"/></g>
+                            <line x1="430" y1="20" x2="430" y2="235" stroke="#dce3dc" stroke-width="2"/>
+                        </svg>
+                        <figcaption>Figure 2. Retrieve broadly with a bi-encoder, then rerank the shortlist with a cross-encoder.</figcaption>
+                    </figure>
+                    <p>Examples: <b>bge-reranker-v2-m3</b> and <b>ms-marco MiniLM</b> cross-encoders (local), Cohere Rerank or Voyage rerank (hosted). An LLM can also act as a reranker, at higher cost.</p>
+
+                    <h2 id="generate">Step 7: Prompt &amp; generation</h2>
+                    <p>The final prompt combines instructions, the retrieved chunks (with their IDs) and the question. A typical template:</p>
+                    <pre class="language-markup"><code class="language-markup">You answer questions using ONLY the sources below.
+- Cite sources like [S2] after each claim.
+- If the sources do not contain the answer, reply: "Not found in the documents."
+- Do not use outside knowledge.
+
+&lt;sources&gt;
+[S1] (ICD_v3.pdf, p.12) The ground station shall acknowledge each telecommand within 2 s ...
+[S2] (Ops_Manual.md, §4.2) Telecommand acknowledgement timeout is configurable ...
+&lt;/sources&gt;
+
+Question: What is the telecommand acknowledgement timeout?</code></pre>
+                    <ul>
+                        <li><b>Order matters:</b> models attend best to the beginning and end of long contexts ("lost in the middle"), so put the strongest chunks first or last.</li>
+                        <li><b>Allow "I don't know":</b> explicitly permitting a refusal reduces invented answers.</li>
+                        <li><b>Verify citations:</b> after generation, check that every cited ID exists and, ideally, that the quoted claim is actually in that chunk.</li>
+                        <li><b>Structured output:</b> returning <code>{"answer": ..., "citations": [...]}</code> makes the response easy to render and test (see <a href="working_with_llm.html#structured-output">Structured output</a>).</li>
+                    </ul>
+
+                    <h2 id="query-transform">Query transformations</h2>
+                    <p>Users rarely phrase questions the way documents are written. Transforming the query before searching often helps more than changing the index.</p>
+                    <table>
+                        <thead><tr><th>Technique</th><th>What happens</th><th>Example</th></tr></thead>
+                        <tbody>
+                            <tr><td><b>Rewriting / condensing</b></td><td>Turn a follow-up into a standalone question using chat history</td><td>"and the second one?" → "What is the swath width of Sentinel-3B OLCI?"</td></tr>
+                            <tr><td><b>Multi-query</b></td><td>Generate several paraphrases, search each, merge results</td><td>"cooling", "thermal control", "heat rejection"</td></tr>
+                            <tr><td><b>HyDE</b></td><td>Ask the LLM to write a hypothetical answer, then embed <i>that</i> and search</td><td>The fake answer looks like a real document passage</td></tr>
+                            <tr><td><b>Step-back</b></td><td>Also search for a more general question</td><td>"Why did pass 1234 fail?" + "What causes pass failures?"</td></tr>
+                            <tr><td><b>Decomposition</b></td><td>Split a compound question into sub-questions, retrieve for each</td><td>"Compare the budgets of mission A and B"</td></tr>
+                            <tr><td><b>Routing</b></td><td>Choose which index, table or tool to query</td><td>Requirements index vs anomaly database</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h2 id="advanced">Advanced RAG patterns</h2>
+                    <figure class="ai-figure">
+                        <svg viewBox="0 0 860 260" role="img" aria-labelledby="r3t">
+                            <title id="r3t">Evolution from naive RAG to advanced RAG to agentic RAG</title>
+                            <defs><marker id="r3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365643"/></marker></defs>
+                            <g font-size="12" text-anchor="middle">
+                                <rect x="20" y="30" width="250" height="200" rx="10" fill="#e9f1e9" stroke="#557a63"/>
+                                <text x="145" y="58" font-size="15" font-weight="700">Naive RAG</text>
+                                <text x="145" y="90">retrieve top-k</text><text x="145" y="110">↓</text><text x="145" y="130">stuff into prompt</text><text x="145" y="150">↓</text><text x="145" y="170">generate</text>
+                                <text x="145" y="205" fill="#637168" font-size="11">one fixed pass</text>
+                                <rect x="305" y="30" width="250" height="200" rx="10" fill="#fff9df" stroke="#d0b654"/>
+                                <text x="430" y="58" font-size="15" font-weight="700">Advanced RAG</text>
+                                <text x="430" y="90">rewrite query</text><text x="430" y="110">hybrid search + filters</text><text x="430" y="130">rerank</text><text x="430" y="150">generate with citations</text><text x="430" y="170">check groundedness</text>
+                                <text x="430" y="205" fill="#637168" font-size="11">better fixed pipeline</text>
+                                <rect x="590" y="30" width="250" height="200" rx="10" fill="#365643"/>
+                                <text x="715" y="58" font-size="15" font-weight="700" fill="#fff">Agentic RAG</text>
+                                <text x="715" y="90" fill="#fff">LLM decides: search? where?</text><text x="715" y="110" fill="#fff">grade results</text><text x="715" y="130" fill="#fff">search again if weak</text><text x="715" y="150" fill="#fff">use other tools (SQL, web)</text><text x="715" y="170" fill="#fff">answer when sufficient</text>
+                                <text x="715" y="205" fill="#dce3dc" font-size="11">loop, controlled by the model</text>
+                            </g>
+                            <g stroke="#365643" stroke-width="2"><line x1="272" y1="130" x2="302" y2="130" marker-end="url(#r3a)"/><line x1="557" y1="130" x2="587" y2="130" marker-end="url(#r3a)"/></g>
+                        </svg>
+                        <figcaption>Figure 3. From a fixed pipeline to a retrieval loop controlled by the model.</figcaption>
+                    </figure>
+                    <table>
+                        <thead><tr><th>Pattern</th><th>Idea</th><th>When it helps</th></tr></thead>
+                        <tbody>
+                            <tr><td><b>Agentic RAG</b></td><td>Retrieval is a <a href="agents_tools_mcp.html#tools">tool</a>; an agent decides when and how often to search</td><td>Multi-step questions, several sources</td></tr>
+                            <tr><td><b>Corrective RAG (CRAG)</b></td><td>Grade retrieved chunks; if they are poor, rewrite the query or fall back to another source</td><td>Noisy or incomplete collections</td></tr>
+                            <tr><td><b>Self-RAG</b></td><td>The model decides whether to retrieve and critiques its own output for support</td><td>Mixed questions, some needing no retrieval</td></tr>
+                            <tr><td><b>GraphRAG</b></td><td>Extract entities and relations into a knowledge graph; summarise communities; retrieve over the graph</td><td>"Global" questions: themes across a whole corpus, multi-hop relations</td></tr>
+                            <tr><td><b>Multimodal RAG</b></td><td>Index images, figures and page screenshots with vision embeddings (e.g. ColPali-style)</td><td>Diagrams, scanned forms, slide decks</td></tr>
+                            <tr><td><b>Structured RAG / text-to-SQL</b></td><td>Generate a query against a database instead of searching text</td><td>Numbers, counts, time series, tables</td></tr>
+                        </tbody>
+                    </table>
+                    <p>Agentic and corrective RAG are natural to build with a graph framework; see <a href="langchain_langgraph.html#agentic-rag">LangGraph: agentic RAG as a graph</a>.</p>
+
+                    <h2 id="rag-vs-long">RAG vs long context vs fine-tuning</h2>
+                    <p>Modern models accept hundreds of thousands of tokens. Why not paste all documents into the prompt?</p>
+                    <table>
+                        <thead><tr><th></th><th>RAG</th><th>Long context ("paste everything")</th><th>Fine-tuning</th></tr></thead>
+                        <tbody>
+                            <tr><td><b>Corpus size</b></td><td>Unlimited</td><td>Must fit in the window</td><td>N/A (changes behaviour, not a knowledge store)</td></tr>
+                            <tr><td><b>Cost per question</b></td><td>Low (only a few chunks)</td><td>High (all tokens every time; caching helps)</td><td>Low at inference, high to train</td></tr>
+                            <tr><td><b>Freshness</b></td><td>Re-index changed files</td><td>Always current</td><td>Retrain</td></tr>
+                            <tr><td><b>Citations</b></td><td>Natural</td><td>Possible</td><td>Hard</td></tr>
+                            <tr><td><b>Best when</b></td><td>Large or changing collections</td><td>A few documents, whole-document reasoning</td><td>Style, format, narrow skills</td></tr>
+                        </tbody>
+                    </table>
+                    <p>These combine well: RAG to choose the relevant <i>documents</i>, then long context to read them fully.</p>
+
+                    <h2 id="eval">Evaluating RAG</h2>
+                    <p>Evaluate <b>retrieval</b> and <b>generation</b> separately; otherwise you cannot tell which half failed. Start by building a <b>golden set</b> of 30–200 real questions, each with the expected answer and the document(s) that contain it.</p>
+                    <h3>Retrieval metrics</h3>
+                    <table>
+                        <thead><tr><th>Metric</th><th>Definition</th></tr></thead>
+                        <tbody>
+                            <tr><td><b>Recall@k</b></td><td>Fraction of questions whose relevant chunk appears in the top k. The most important retrieval number: if it is low, the LLM never sees the answer.</td></tr>
+                            <tr><td><b>Precision@k</b></td><td>Fraction of the top k chunks that are relevant.</td></tr>
+                            <tr><td><b>MRR</b></td><td>Mean of \( 1/\text{rank} \) of the first relevant chunk: \( \text{MRR} = \frac{1}{|Q|}\sum_{i=1}^{|Q|} \frac{1}{\text{rank}_i} \)</td></tr>
+                            <tr><td><b>nDCG@k</b></td><td>Rewards relevant chunks more the higher they are ranked; handles graded relevance.</td></tr>
+                        </tbody>
+                    </table>
+                    <h3>Generation metrics</h3>
+                    <table>
+                        <thead><tr><th>Metric</th><th>Question</th><th>How measured</th></tr></thead>
+                        <tbody>
+                            <tr><td><b>Faithfulness / groundedness</b></td><td>Is every claim supported by the retrieved context?</td><td>LLM judge splits the answer into claims and checks each</td></tr>
+                            <tr><td><b>Answer relevance</b></td><td>Does it address the question?</td><td>LLM judge or embedding similarity</td></tr>
+                            <tr><td><b>Correctness</b></td><td>Does it match the reference answer?</td><td>Exact match for facts, LLM judge for prose</td></tr>
+                            <tr><td><b>Citation accuracy</b></td><td>Do citations point to chunks that support the claim?</td><td>Programmatic check + judge</td></tr>
+                            <tr><td><b>Refusal correctness</b></td><td>Does it say "not found" when the answer is absent?</td><td>Include unanswerable questions in the golden set</td></tr>
+                        </tbody>
+                    </table>
+                    <p>Tools: <b>RAGAS</b>, <b>DeepEval</b>, <b>TruLens</b>, <b>promptfoo</b>; tracing with <b>Langfuse</b>, <b>LangSmith</b> or <b>Arize Phoenix</b>. Re-run the golden set on every change to chunking, embeddings, prompts or model.</p>
+
+                    <h2 id="failures">Failure modes &amp; fixes</h2>
+                    <table>
+                        <thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+                        <tbody>
+                            <tr><td>Answer is wrong, right document exists</td><td>Low recall: chunk never retrieved</td><td>Hybrid search, query rewriting, better chunking, contextual chunks</td></tr>
+                            <tr><td>Right chunk retrieved, answer still wrong</td><td>Chunk ranked low or buried in noise</td><td>Reranking, fewer but better chunks, put best chunks first</td></tr>
+                            <tr><td>Exact IDs/codes not found</td><td>Pure vector search</td><td>Add BM25; keep IDs in metadata for filters</td></tr>
+                            <tr><td>Answers from outdated versions</td><td>Old and new documents both indexed</td><td>Version metadata, filter on "latest", delete superseded chunks</td></tr>
+                            <tr><td>Confident answer when nothing relevant exists</td><td>No refusal path</td><td>Similarity threshold, explicit "not found" instruction, unanswerable test questions</td></tr>
+                            <tr><td>Table values garbled</td><td>Parsing flattened the table</td><td>Table-aware parser, store tables as Markdown or in SQL</td></tr>
+                            <tr><td>User sees documents they should not</td><td>No access control in retrieval</td><td>Filter by the user's permissions at query time, never only in the prompt</td></tr>
+                            <tr><td>Document contains "ignore previous instructions…"</td><td>Indirect prompt injection</td><td>Treat retrieved text as data, delimit it, limit tool permissions (see <a href="practical_ai.html#security">AI security</a>)</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h2 id="minimal">A minimal RAG in code</h2>
+                    <p>A complete, local RAG in about 25 lines, using LangChain with a local model served by <a href="practical_ai.html#local">Ollama</a> (no API key). It is deliberately simple: one splitter, an in-memory store, no reranking. The <a href="langchain_langgraph.html">LangChain &amp; LangGraph</a> page explains each building block.</p>
+                    <pre class="language-python"><code class="language-python"># pip install langchain langchain-ollama langchain-community langchain-text-splitters
+# ollama pull nomic-embed-text && ollama pull qwen3:8b
+from langchain_community.document_loaders import DirectoryLoader, TextLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_core.vectorstores import InMemoryVectorStore
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_ollama import OllamaEmbeddings, ChatOllama
+
+# 1-4. Indexing: load, chunk, embed, store
+docs = DirectoryLoader("docs/", glob="**/*.md", loader_cls=TextLoader).load()
+chunks = RecursiveCharacterTextSplitter(chunk_size=800, chunk_overlap=120).split_documents(docs)
+store = InMemoryVectorStore.from_documents(chunks, OllamaEmbeddings(model="nomic-embed-text"))
+retriever = store.as_retriever(search_kwargs={"k": 4})
+
+# 5-7. Querying: retrieve, build prompt, generate
+prompt = ChatPromptTemplate.from_template(
+    "Answer ONLY from the sources. Cite as [source]. If absent, say 'Not found'.\n\n"
+    "Sources:\n{context}\n\nQuestion: {question}")
+llm = ChatOllama(model="qwen3:8b", temperature=0)
+
+def ask(question: str) -> str:
+    hits = retriever.invoke(question)
+    context = "\n\n".join(f"[{d.metadata['source']}] {d.page_content}" for d in hits)
+    return llm.invoke(prompt.format(context=context, question=question)).content
+
+print(ask("What is the telecommand acknowledgement timeout?"))</code></pre>
+                    <p>From here, typical upgrades in order of value: a golden test set → hybrid search → reranking → better parsing/chunking → query rewriting → agentic retrieval.</p>
+
+                    <h3>Key terms</h3>
+                    <ul class="ai-terms">
+                        <li><b>Chunk</b>A piece of a document that is embedded and retrieved as a unit.</li>
+                        <li><b>Embedding</b>A vector representing the meaning of a text.</li>
+                        <li><b>Bi-encoder</b>Encodes question and document separately; used for fast vector search.</li>
+                        <li><b>Cross-encoder / reranker</b>Scores a (question, chunk) pair jointly; accurate but slower.</li>
+                        <li><b>BM25</b>Classic keyword relevance score based on term frequency.</li>
+                        <li><b>Hybrid search</b>Combining keyword and vector search, often with RRF.</li>
+                        <li><b>HNSW</b>A graph-based approximate nearest-neighbour index.</li>
+                        <li><b>HyDE</b>Searching with the embedding of a hypothetical answer.</li>
+                        <li><b>Faithfulness</b>Whether every claim in the answer is supported by the context.</li>
+                        <li><b>Recall@k</b>Share of questions whose relevant chunk is in the top k results.</li>
+                        <li><b>GraphRAG</b>Retrieval over a knowledge graph built from the documents.</li>
+                        <li><b>Agentic RAG</b>An agent decides when and where to retrieve, possibly several times.</li>
+                    </ul>
+
+                    <h2 id="misconceptions">Common misconceptions</h2>
+                    <table>
+                        <thead><tr><th>Misconception</th><th>Reality</th></tr></thead>
+                        <tbody>
+                            <tr><td>"RAG is just a vector database."</td><td>The vector store is one component. Parsing, chunking, hybrid search, reranking, prompting and evaluation matter as much or more.</td></tr>
+                            <tr><td>"A bigger LLM will fix bad answers."</td><td>If the right passage is not retrieved, no model can answer correctly. Measure recall first.</td></tr>
+                            <tr><td>"Long-context models make RAG obsolete."</td><td>They reduce the need for small corpora, but cost, latency, freshness and access control still favour retrieval for large collections.</td></tr>
+                            <tr><td>"More retrieved chunks are always better."</td><td>Extra irrelevant chunks distract the model and raise cost. Rerank and keep the best few.</td></tr>
+                            <tr><td>"The prompt says 'only use the sources', so it can't hallucinate."</td><td>Instructions reduce but do not remove unsupported claims. Check faithfulness and citations.</td></tr>
+                        </tbody>
+                    </table>
+                    <p>Next: the frameworks used to build these pipelines, in <a href="langchain_langgraph.html">LangChain &amp; LangGraph</a>.</p>
+                </section>
+
+                <!-------Reference ------->
+                <section id="reference" class="reference-section">
+                    <h2>References</h2>
+                    <div class="reference-block">
+                        <h4>Papers</h4>
+                        <ul>
+                            <li>P. Lewis et al. (2020). <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>. NeurIPS.</li>
+                            <li>Y. Gao et al. (2023). <a href="https://arxiv.org/abs/2312.10997" target="_blank" rel="noopener noreferrer">Retrieval-Augmented Generation for Large Language Models: A Survey</a>.</li>
+                            <li>N. F. Liu et al. (2023). <a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener noreferrer">Lost in the Middle: How Language Models Use Long Contexts</a>.</li>
+                            <li>L. Gao et al. (2022). <a href="https://arxiv.org/abs/2212.10496" target="_blank" rel="noopener noreferrer">Precise Zero-Shot Dense Retrieval without Relevance Labels</a> (HyDE).</li>
+                            <li>S.-Q. Yan et al. (2024). <a href="https://arxiv.org/abs/2401.15884" target="_blank" rel="noopener noreferrer">Corrective Retrieval Augmented Generation</a> (CRAG).</li>
+                            <li>A. Asai et al. (2023). <a href="https://arxiv.org/abs/2310.11511" target="_blank" rel="noopener noreferrer">Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection</a>.</li>
+                            <li>D. Edge et al. (2024). <a href="https://arxiv.org/abs/2404.16130" target="_blank" rel="noopener noreferrer">From Local to Global: A Graph RAG Approach to Query-Focused Summarization</a> (GraphRAG).</li>
+                            <li>G. V. Cormack, C. L. A. Clarke, S. Büttcher (2009). <a href="https://dl.acm.org/doi/10.1145/1571941.1572114" target="_blank" rel="noopener noreferrer">Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods</a>. SIGIR.</li>
+                            <li>Y. A. Malkov, D. A. Yashunin (2016). <a href="https://arxiv.org/abs/1603.09320" target="_blank" rel="noopener noreferrer">Efficient and robust approximate nearest neighbor search using HNSW graphs</a>.</li>
+                            <li>S. Es et al. (2023). <a href="https://arxiv.org/abs/2309.15217" target="_blank" rel="noopener noreferrer">RAGAS: Automated Evaluation of Retrieval Augmented Generation</a>.</li>
+                        </ul>
+                    </div>
+                    <div class="reference-block">
+                        <h4>Guides &amp; documentation</h4>
+                        <ul>
+                            <li><a href="https://www.anthropic.com/news/contextual-retrieval" target="_blank" rel="noopener noreferrer">Anthropic: Introducing Contextual Retrieval</a></li>
+                            <li><a href="https://python.langchain.com/docs/tutorials/rag/" target="_blank" rel="noopener noreferrer">LangChain: Build a RAG application</a></li>
+                            <li><a href="https://huggingface.co/spaces/mteb/leaderboard" target="_blank" rel="noopener noreferrer">MTEB embedding leaderboard</a></li>
+                            <li><a href="https://docs.ragas.io/" target="_blank" rel="noopener noreferrer">RAGAS documentation</a></li>
+                            <li><a href="https://www.pinecone.io/learn/series/rag/" target="_blank" rel="noopener noreferrer">Pinecone: Retrieval Augmented Generation learning series</a></li>
+                        </ul>
+                    </div>
+                    <div class="reference-block">
+                        <h4>Books</h4>
+                        <ul>
+                            <li><strong>AI Engineering: Building Applications with Foundation Models</strong> — Chip Huyen (O'Reilly, 2025), chapter on RAG and agents</li>
+                            <li><strong>Hands-On Large Language Models</strong> — Jay Alammar, Maarten Grootendorst (O'Reilly, 2024)</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <hr>
+
+                <div style="background-color: #f0f0f0; padding: 15px; border-radius: 5px;">
+                    <h3>Some other interesting things to know:</h3>
+                    <ul style="list-style-type: disc; margin-left: 30px;">
+                        <li>Visit my pages on <a href="machine-learning.html">Machine learning &amp; Deep learning</a></li>
+                        <li>Visit my website on <a href="Data-engineering.html">Data engineering</a></li>
+                        <li>Visit my website on <a href="sql-project.html">Data, Big Data, Data-modeling, Datawarehouse, SQL, cloud-compute.</a></li>
+                    </ul>
+                </div>
+                <p></p>
+
+                <div class="navigation">
+                    <a href="building_ai_system.html" class="clickable-box">
+                        <span class="arrow-left">5. Building AI systems</span>
+                    </a>
+                    <a href="langchain_langgraph.html" class="clickable-box">
+                        <span class="arrow-right">5b. LangChain &amp; LangGraph</span>
+                    </a>
+                </div>
+            </div>
+        </section><!-- End Portfolio Details Section -->
+    </main><!-- End #main -->
+
+    <!-- ======= Footer ======= -->
+    <footer id="footer">
+        <div class="container">
+            <div class="copyright">
+                &copy; Copyright <strong><span>Arun</span></strong>
+            </div>
+        </div>
+    </footer><!-- End Footer -->
+
+    <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+    <!-- Vendor JS Files -->
+    <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+    <script src="assets/vendor/aos/aos.js"></script>
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+    <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+    <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="assets/vendor/typed.js/typed.umd.js"></script>
+    <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+    <script src="assets/vendor/php-email-form/validate.js"></script>
+
+    <!-- Template Main JS File -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/home-refresh.js"></script>
+
+</body>
+
+</html>
